@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Aplikasi Pendataan PSAT — Maluku Utara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f0; --surface:#ffffff; --surface2:#eef3ec; --ink:#17251b; --muted:#5c6d60; --line:#dde5dc;
+  --green:#166534; --green2:#15803d; --green-soft:#dcfce7; --amber:#92400e; --amber-bg:#fef3c7; --red:#991b1b; --red-bg:#fee2e2; --blue:#1e40af; --blue-bg:#dbeafe;
+  --radius:16px; --shadow:0 4px 24px rgba(22,101,52,.08);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0e1510;--surface:#18211a;--surface2:#1f2c21;--ink:#e9f2ea;--muted:#9db0a2;--line:#2a3a2d;--green:#4ade80;--green2:#22c55e;--green-soft:#14532d;--amber-bg:#451a03;--amber:#fcd34d;--red-bg:#450a0a;--red:#fca5a5;--blue-bg:#172554;--blue:#93c5fd;--shadow:none}
+}
+*{box-sizing:border-box} body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green)} button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px;flex-shrink:0}
+.brand b{font-size:15px;line-height:1.2;display:block}.brand span{font-size:12px;color:var(--muted)}
+.pill{font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.hero{padding:28px 0 8px}.hero h1{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:720px}
+.hero h1 em{color:var(--green);font-style:normal}.hero p{color:var(--muted);max-width:680px;margin:12px 0 0;font-size:15.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat small{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.stat strong{font-size:30px;display:block;line-height:1;margin:6px 0 2px}.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.tab{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+@media(prefers-color-scheme:dark){.tab.active{color:#0e1510}}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:19px}.card h3{margin:22px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}label i{color:#dc2626;font-style:normal}
+input,select,textarea{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:46px}textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;cursor:pointer;min-height:48px}.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.btn{border:none;cursor:pointer;border-radius:12px;padding:13px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--green);color:#fff;width:100%}.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:9px 12px;min-height:40px;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{flex:1;min-width:140px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--surface)}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item h4{margin:0;font-size:15px}.meta{font-size:13px;color:var(--muted)}
+.badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}.b-ok{background:var(--green-soft);color:var(--green)}.b-warn{background:var(--amber-bg);color:var(--amber)}.b-bad{background:var(--red-bg);color:var(--red)}.b-blue{background:var(--blue-bg);color:var(--blue)}
+.empty{text-align:center;padding:36px 16px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:130px 1fr 36px;gap:10px;align-items:center;font-size:13px;margin:8px 0}.bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:999px}
+.check{list-style:none;padding:0;margin:0}.check li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}.check li:last-child{border:none}.check b{min-width:22px;height:22px;background:var(--green-soft);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50;max-width:92vw;text-align:center}
+.foot{margin-top:28px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+.hidden{display:none!important}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kv div{background:var(--surface2);border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.kv strong{font-size:13.5px}
+.sync-box{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:13.5px;line-height:1.5}
+.sync-box strong{color:var(--green)}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--green2) 18%,transparent)}
+.sync-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sync-summary{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+@media print{.top,.tabs,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="mark">🌱</div><div><b>Aplikasi Pendataan PSAT</b><span>UPTD BPMKP • Dinas Pangan Prov. Maluku Utara</span></div></div>
+  <span class="pill">🟢 Sinkron Otomatis Aktif</span>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Catat pengawasan PSAT di lapangan, <em>langsung dari HP.</em></h1>
+    <p>Untuk tim Seksi Manajemen Mutu OKKPD — pendataan pelaku usaha, pasar modern &amp; tradisional, dan pengambilan sampel di lokasi. Setiap kali petugas menekan Simpan, data langsung tersinkron otomatis ke Google Sheets “Rekap Pendataan PSAT — Maluku Utara”. Unduh CSV tetap tersedia sebagai cadangan.</p>
+  </section>
+
+  <section class="stats" aria-label="Ringkasan">
+    <div class="stat"><small>Total Pendataan</small><strong id="sTotal">0</strong><span>kunjungan tercatat sesi ini</span></div>
+    <div class="stat"><small>Memenuhi Syarat</small><strong id="sOk">0</strong><span id="sOkPct">— dari total dinilai</span></div>
+    <div class="stat"><small>Sampel Diambil</small><strong id="sSampel">0</strong><span>untuk uji laboratorium</span></div>
+    <div class="stat"><small>Perlu Tindak Lanjut</small><strong id="sTl">0</strong><span>temuan belum tuntas</span></div>
+  </section>
+
+  <nav class="tabs no-print" role="tablist">
+    <button class="tab active" data-tab="input">＋ Input Data</button>
+    <button class="tab" data-tab="data">📋 Data &amp; Rekap</button>
+    <button class="tab" data-tab="panduan">📖 Panduan &amp; Checklist</button>
+  </nav>
+
+  <!-- INPUT -->
+  <section id="view-input">
+    <div class="grid">
+      <form class="card" id="form">
+        <h2>Formulir Pengawasan</h2>
+        <p class="sub">Isi sesuai kondisi di lokasi. Tanda <i style="color:#dc2626">*</i> wajib diisi.</p>
+
+        <h3>1 — Kunjungan</h3>
+        <div style="margin-bottom:12px"><label>Jenis Pengawasan <i>*</i></label><div class="seg" id="segJenis" style="margin-top:6px">
+          <button type="button" class="on" data-v="Pra-pasar">🌾 Pra-pasar</button>
+          <button type="button" data-v="Post-market">🏪 Post-market</button>
+        </div></div>
+        <div class="fgrid">
+          <div class="field"><label for="tanggal">Tanggal <i>*</i></label><input type="date" id="tanggal" required value="2026-12-04"></div>
+          <div class="field"><label for="petugas">Petugas <i>*</i></label><select id="petugas" required>
+            <option value="">— Pilih petugas —</option><option>Rudi Abbas</option><option>Rizal</option><option>Marlia</option><option>Rahayu</option><option>Achmad</option><option>Fitri</option><option>Petugas Kab/Kota</option><option>Lainnya</option>
+          </select></div>
+          <div class="field"><label for="kab">Kabupaten / Kota <i>*</i></label><select id="kab" required>
+            <option value="">— Pilih —</option><option>Kota Ternate</option><option>Kota Tidore Kepulauan</option><option>Halmahera Barat</option><option>Halmahera Tengah</option><option>Halmahera Timur</option><option>Halmahera Selatan</option><option>Halmahera Utara</option><option>Kepulauan Sula</option><option>Pulau Morotai</option><option>Pulau Taliabu</option>
+          </select></div>
+          <div class="field"><label for="jenisLokasi">Jenis Lokasi <i>*</i></label><select id="jenisLokasi" required>
+            <option value="">— Pilih —</option><option>Pasar Tradisional</option><option>Pasar Modern / Ritel</option><option>Distributor</option><option>Rumah Kemas</option><option>Pelaku Usaha / Petani</option><option>Gudang / Bulog</option><option>Gerakan Pangan Murah</option><option>Lainnya</option>
+          </select></div>
+          <div class="field full"><label for="lokasi">Nama Lokasi / Usaha <i>*</i></label><input id="lokasi" required placeholder="cth. Pasar Gamalama, Toko …, UD …"></div>
+          <div class="field full"><label for="alamat">Kecamatan / Desa &amp; Alamat</label><input id="alamat" placeholder="cth. Ternate Tengah, Kel. Gamalama"></div>
+        </div>
+
+        <h3>2 — Komoditas PSAT</h3>
+        <div class="fgrid">
+          <div class="field"><label for="komoditas">Komoditas <i>*</i></label><select id="komoditas" required>
+            <option value="">— Pilih komoditas —</option><option>Cabai Rawit Merah</option><option>Cabai Merah Besar</option><option>Cabai Merah Keriting</option><option>Bawang Merah</option><option>Bawang Putih</option><option>Tomat</option><option>Beras</option><option>Jagung</option><option>Kedelai</option><option>Kentang</option><option>Wortel</option><option>Sayuran Daun (bayam, kangkung, sawi)</option><option>Buah — Pisang</option><option>Buah — Mangga</option><option>Buah — Jeruk</option><option>Buah Lainnya</option><option>Sayur Lainnya</option>
+          </select></div>
+          <div class="field"><label for="asal">Asal / Daerah Pemasok</label><input id="asal" placeholder="cth. Tidore, Galela, Jawa Timur"></div>
+          <div class="field"><label for="volume">Volume / Stok (kg)</label><input type="number" id="volume" min="0" step="0.1" placeholder="0"></div>
+          <div class="field"><label for="harga">Harga (Rp / kg)</label><input type="number" id="harga" min="0" step="500" placeholder="0"></div>
+          <div class="field"><label for="kondisi">Kondisi Fisik</label><select id="kondisi"><option>Baik — segar</option><option>Sedang — sebagian layu</option><option>Buruk — busuk / rusak</option></select></div>
+          <div class="field"><label for="label">Kemasan &amp; Label</label><select id="label"><option>Sesuai</option><option>Tidak sesuai</option><option>Tidak berlabel</option><option>Tidak dikemas</option></select></div>
+        </div>
+
+        <h3>3 — Izin Edar &amp; Sertifikasi</h3>
+        <div class="fgrid">
+          <div class="field"><label for="izin">Status Izin / Sertifikat</label><select id="izin"><option>Belum ada</option><option>Prima 3</option><option>Prima 2</option><option>SPPB-PSAT</option><option>Health Certificate (HC)</option><option>PSAT-PDUK</option><option>PDUK-PD</option><option>Izin tidak berlaku / kedaluwarsa</option></select></div>
+          <div class="field"><label for="noIzin">Nomor Sertifikat / Izin</label><input id="noIzin" placeholder="— jika ada —"></div>
+        </div>
+
+        <h3>4 — Sampel &amp; Hasil</h3>
+        <div class="fgrid">
+          <div class="field"><label for="sampel">Ambil Sampel Lab?</label><select id="sampel"><option value="Tidak">Tidak</option><option value="Ya">Ya — diambil</option></select></div>
+          <div class="field"><label for="uji">Parameter Uji</label><select id="uji"><option>—</option><option>Residu Pestisida</option><option>Formalin</option><option>Mikrobiologi (E. coli / Salmonella)</option><option>Logam Berat</option><option>Mutu Beras (kadar air, butir patah, dll)</option><option>Paket lengkap</option></select></div>
+          <div class="field full"><label for="hasil">Hasil Penilaian <i>*</i></label><select id="hasil" required><option value="">— Pilih hasil —</option><option>Memenuhi Syarat</option><option>Memenuhi Syarat Bersyarat</option><option>Tidak Memenuhi Syarat</option><option>Perlu Tindak Lanjut</option></select></div>
+          <div class="field full"><label for="temuan">Temuan di Lapangan</label><textarea id="temuan" placeholder="Tuliskan temuan: kondisi lapak, penyimpanan, pemisahan produk, kebersihan, dsb."></textarea></div>
+          <div class="field full"><label for="tindak">Tindak Lanjut / Rekomendasi</label><textarea id="tindak" placeholder="cth. Pembinaan label, perbaikan penyimpanan, penjadwalan sampling ulang 7 hari, dsb."></textarea></div>
+        </div>
+
+        <div class="sync-box" role="status" aria-live="polite">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <div><strong>Sinkron otomatis aktif</strong> — setiap Simpan, data langsung terkirim ke Google Sheets <strong>“Rekap Pendataan PSAT — Maluku Utara”</strong> (tab Data PSAT).<br><span id="syncLine">Belum ada data sesi ini. Pastikan koneksi internet aktif saat menyimpan.</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="btnSave">✓ Simpan &amp; Sinkronkan</button>
+        </div>
+        <p class="sub" style="margin-top:10px">Status tiap entri terlihat di daftar: <strong>Tersinkron</strong> bila pengiriman berhasil, <strong>Menunggu sinkron</strong> bila belum — entri yang menunggu bisa dikirim ulang dari tab Data &amp; Rekap. Unduh CSV tetap disarankan sebagai cadangan sebelum menutup halaman.</p>
+      </form>
+
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h2>Terakhir Dicatat</h2><p class="sub">Entri terbaru muncul di sini. Semua entri ada di tab Data &amp; Rekap.</p>
+          <div id="recent" style="margin-top:14px"><div class="empty">Belum ada data sesi ini.<br>Mulai isi formulir di samping.</div></div>
+        </div>
+        <div class="card">
+          <h2>Sebaran per Kabupaten/Kota</h2><p class="sub">Berdasarkan data sesi ini.</p>
+          <div id="chartKab" style="margin-top:12px"><p class="sub">Belum ada data untuk ditampilkan.</p></div>
+          <h3 style="margin-top:20px">Komoditas Terbanyak</h3>
+          <div id="chartKom"><p class="sub">Belum ada data.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="view-data" class="hidden">
+    <div class="card">
+      <h2>Data &amp; Rekap Pengawasan</h2>
+      <p class="sub">Cari, saring, unduh, dan bagikan rekap. Tabel menyesuaikan layar HP — gulir di dalam kartu bila perlu, atau pakai tampilan daftar di bawahnya.</p>
+      <div class="toolbar no-print">
+        <input id="q" type="search" placeholder="🔎 Cari lokasi, komoditas, petugas…">
+        <select id="fJenis"><option value="">Semua jenis</option><option>Pra-pasar</option><option>Post-market</option></select>
+        <select id="fHasil"><option value="">Semua hasil</option><option>Memenuhi Syarat</option><option>Memenuhi Syarat Bersyarat</option><option>Tidak Memenuhi Syarat</option><option>Perlu Tindak Lanjut</option></select>
+        <select id="fKab"><option value="">Semua kab/kota</option><option>Kota Ternate</option><option>Kota Tidore Kepulauan</option><option>Halmahera Barat</option><option>Halmahera Tengah</option><option>Halmahera Timur</option><option>Halmahera Selatan</option><option>Halmahera Utara</option><option>Kepulauan Sula</option><option>Pulau Morotai</option><option>Pulau Taliabu</option></select>
+      </div>
+      <p class="sync-summary" id="syncSummary">Sinkron otomatis aktif ke Google Sheets “Rekap Pendataan PSAT — Maluku Utara” (tab Data PSAT). Belum ada data sesi ini.</p>
+      <div class="actions no-print" style="margin:0 0 16px">
+        <button class="btn btn-primary" id="btnCsv" type="button">⬇ Unduh CSV (Cadangan)</button>
+        <button class="btn btn-ghost" id="btnSyncRetry" type="button">↻ Kirim Ulang yang Menunggu</button>
+        <button class="btn btn-ghost" id="btnWa" type="button">💬 Salin Rekap WhatsApp</button>
+        <button class="btn btn-ghost" onclick="window.print()" type="button">🖨 Cetak</button>
+      </div>
+      <div id="tableWrap" style="overflow-x:auto"></div>
+      <div id="listWrap" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- PANDUAN -->
+  <section id="view-panduan" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <h2>Checklist Pemeriksaan PSAT</h2><p class="sub">Dipakai saat memeriksa di pasar, ritel, distributor, dan rumah kemas.</p>
+        <ul class="check" style="margin-top:12px">
+          <li><b>1</b><div><strong>Kesegaran &amp; kondisi fisik</strong> — warna, tekstur, bau; tidak busuk, berlendir, atau rusak mekanis berlebihan.</div></li>
+          <li><b>2</b><div><strong>Kebersihan &amp; penyimpanan</strong> — terpisah dari bahan berbahaya, tidak di lantai langsung, wadah bersih, suhu sesuai.</div></li>
+          <li><b>3</b><div><strong>Kemasan &amp; label</strong> — nama produk, asal, berat bersih, nama pelaku usaha, dan nomor izin bila wajib.</div></li>
+          <li><b>4</b><div><strong>Izin edar</strong> — cek Prima 3 / Prima 2, SPPB-PSAT, HC, atau PDUK; catat nomor dan masa berlaku.</div></li>
+          <li><b>5</b><div><strong>Ketertelusuran</strong> — asal daerah, pemasok, dan tanggal masuk barang bisa ditunjukkan pelaku usaha.</div></li>
+          <li><b>6</b><div><strong>Pengambilan sampel</strong> — ambil sampel bila ada dugaan cemaran, keluhan, atau sesuai rencana sampling; beri label &amp; berita acara.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Alur Singkat</h2><p class="sub">Pra-pasar dan post-market.</p>
+        <ul class="check" style="margin-top:12px">
+          <li><b>A</b><div><strong>Pra-pasar</strong> — di tingkat petani, rumah kemas, dan distributor sebelum produk beredar: fokus sertifikasi, pengemasan, dan mutu awal.</div></li>
+          <li><b>B</b><div><strong>Post-market</strong> — di pasar tradisional, pasar modern, dan ritel saat produk beredar: fokus kondisi jual, label, izin edar, dan sampling lab.</div></li>
+          <li><b>C</b><div><strong>Tindak lanjut</strong> — hasil “Tidak Memenuhi Syarat / Perlu Tindak Lanjut” wajib punya rekomendasi dan jadwal pemantauan ulang.</div></li>
+        </ul>
+        <h3>Tips memilih PSAT aman (untuk edukasi warga)</h3>
+        <p style="font-size:14.5px">Pilih sayur dan buah yang segar, tidak layu atau berbau menyimpang; hindari produk dengan warna mencolok tidak wajar; cuci bersih dengan air mengalir sebelum diolah; dan utamakan produk berlabel / bersertifikat Prima bila tersedia.</p>
+        <div style="background:var(--amber-bg);border-radius:12px;padding:12px 14px;font-size:14px"><strong>Catatan hasil lab:</strong> hasil uji per sampel dicatat terpisah setelah keluar dari laboratorium — jangan mengisi hasil lab di formulir ini sebelum hasil resmi diterbitkan.</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Aplikasi Pendataan PSAT • Seksi Manajemen Mutu — OKKPD<br>UPTD Balai Pengawasan Mutu dan Keamanan Pangan, Dinas Pangan Provinsi Maluku Utara<br>Formulir ini membantu pencatatan lapangan; dokumen resmi tetap mengikuti format berita acara &amp; laporan yang berlaku.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var SYNC_URL="https://script.google.com/macros/s/AKfycbwgSCzlktHfMp2MmvbzSqEN-wOZo0c3RaMqaPGZ6VUuIMMorQOWEGM_gYQXDkhVXMLsew/exec";
+var SYNC_SHEET_NAME="Rekap Pendataan PSAT — Maluku Utara";
+var entries=[]; var jenisVal="Pra-pasar";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtRp(n){if(!n&&n!==0)return"—";return"Rp "+Number(n).toLocaleString("id-ID")}
+function badge(h){if(h==="Memenuhi Syarat")return'<span class="badge b-ok">Memenuhi Syarat</span>';if(h==="Tidak Memenuhi Syarat")return'<span class="badge b-bad">Tidak Memenuhi</span>';if(h==="Perlu Tindak Lanjut")return'<span class="badge b-warn">Tindak Lanjut</span>';return'<span class="badge b-blue">'+esc(h)+'</span>'}
+function syncBadge(e){if(e.syncStatus==="synced")return'<span class="badge b-ok">✓ Tersinkron</span>';if(e.syncStatus==="syncing")return'<span class="badge b-blue">↻ Menyinkronkan…</span>';return'<span class="badge b-warn">⏳ Menunggu sinkron</span>'}
+var toastTimer=null;
+function toast(msg,ms){var t=$("toast");t.textContent=msg;t.style.display="block";if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none"},ms||3200)}
+function syncPayload(e){return{tanggal:e.tanggal,jenis:e.jenis,petugas:e.petugas,kab:e.kab,jenisLokasi:e.jenisLokasi,lokasi:e.lokasi,alamat:e.alamat,komoditas:e.komoditas,asal:e.asal,volume:e.volume,harga:e.harga,kondisi:e.kondisi,label:e.label,izin:e.izin,noIzin:e.noIzin,sampel:e.sampel,uji:e.uji,hasil:e.hasil,temuan:e.temuan,tindak:e.tindak}}
+function updateSyncUI(){
+  var synced=entries.filter(function(e){return e.syncStatus==="synced"}).length;
+  var pending=entries.filter(function(e){return e.syncStatus!=="synced"}).length;
+  var line=$("syncLine"); if(line){line.textContent=entries.length?("Sesi ini: "+synced+" tersinkron ke Sheets, "+pending+" menunggu sinkron."):"Belum ada data sesi ini. Pastikan koneksi internet aktif saat menyimpan."}
+  var sum=$("syncSummary"); if(sum){sum.textContent=entries.length?("Sinkron otomatis ke Google Sheets “"+SYNC_SHEET_NAME+"” (tab Data PSAT): "+synced+" tersinkron, "+pending+" menunggu sinkron. CSV di bawah tetap bisa diunduh sebagai cadangan."):"Sinkron otomatis aktif ke Google Sheets “"+SYNC_SHEET_NAME+"” (tab Data PSAT). Belum ada data sesi ini."}
+}
+function syncEntry(e,opts){
+  opts=opts||{};
+  if(e.syncStatus==="synced"||e.syncStatus==="syncing")return Promise.resolve(e.syncStatus==="synced");
+  e.syncStatus="syncing"; render();
+  // Apps Script /exec selalu redirect; fetch no-cors + text/plain menghindari preflight CORS.
+  // Respons bersifat opaque, jadi keberhasilan dinilai dari fetch yang tidak gagal (jaringan).
+  return fetch(SYNC_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(syncPayload(e))})
+    .then(function(){e.syncStatus="synced";render();if(!opts.silent)toast("✓ Tersinkron ke Sheets: "+e.komoditas+" di "+e.lokasi,3600);return true})
+    .catch(function(){e.syncStatus="pending";render();if(!opts.silent)toast("⏳ Menunggu sinkron — tersimpan di sesi ini, periksa koneksi lalu kirim ulang dari Data & Rekap.",4200);return false});
+}
+function retryEntry(id){var e=entries.find(function(x){return x.id===id});if(!e)return;if(e.syncStatus==="synced"){toast("Entri ini sudah tersinkron.");return}e.syncStatus="pending";syncEntry(e)}
+function retryPending(){
+  var pending=entries.filter(function(e){return e.syncStatus!=="synced"&&e.syncStatus!=="syncing"});
+  if(!entries.length){toast("Belum ada data untuk disinkronkan.");return}
+  if(!pending.length){toast("Semua entri sesi ini sudah tersinkron ✓");return}
+  toast("Mengirim ulang "+pending.length+" entri yang menunggu…");
+  var chain=Promise.resolve(); var okCount=0;
+  pending.forEach(function(e){chain=chain.then(function(){return syncEntry(e,{silent:true}).then(function(ok){if(ok)okCount++})})});
+  chain.then(function(){render();toast(okCount===pending.length?("✓ Semua entri menunggu berhasil tersinkron ("+okCount+")."):("Tersinkron "+okCount+" dari "+pending.length+" entri — sisanya masih menunggu, cek koneksi."),4200)});
+}
+// tabs
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
+  ["input","data","panduan"].forEach(function(v){$("view-"+v).classList.toggle("hidden",v!==b.dataset.tab)});window.scrollTo({top:0,behavior:"smooth"});
+})});
+// seg jenis
+document.querySelectorAll("#segJenis button").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#segJenis button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");jenisVal=b.dataset.v;
+})});
+function render(){
+  updateSyncUI();
+  $("sTotal").textContent=entries.length;
+  var ok=entries.filter(function(e){return e.hasil==="Memenuhi Syarat"}).length;
+  $("sOk").textContent=ok; $("sOkPct").textContent=entries.length?Math.round(ok/entries.length*100)+"% dari total dinilai":"— dari total dinilai";
+  $("sSampel").textContent=entries.filter(function(e){return e.sampel==="Ya"}).length;
+  $("sTl").textContent=entries.filter(function(e){return e.hasil==="Perlu Tindak Lanjut"||e.hasil==="Tidak Memenuhi Syarat"}).length;
+  // recent
+  var rec=$("recent");
+  if(!entries.length){rec.innerHTML='<div class="empty">Belum ada data sesi ini.<br>Mulai isi formulir di samping.</div>'}
+  else{rec.innerHTML=entries.slice(0,3).map(itemHtml).join("")}
+  // charts
+  renderBars("chartKab",countBy("kab")); renderBars("chartKom",countBy("komoditas"));
+  renderData();
+}
+function countBy(k){var m={};entries.forEach(function(e){m[e[k]]=(m[e[k]]||0)+1});return Object.entries(m).sort(function(a,b){return b[1]-a[1]}).slice(0,6)}
+function renderBars(id,arr){var el=$(id);if(!arr.length){el.innerHTML='<p class="sub">Belum ada data.</p>';return}var max=arr[0][1];el.innerHTML=arr.map(function(p){return'<div class="bar-row"><span>'+esc(p[0])+'</span><span class="bar"><i style="width:'+Math.round(p[1]/max*100)+'%"></i></span><b>'+p[1]+'</b></div>'}).join("")}
+function itemHtml(e){
+  return '<article class="item"><div class="item-top"><div><h4>'+esc(e.komoditas)+' — '+esc(e.lokasi)+'</h4><div class="meta">'+esc(e.tanggal)+' • '+esc(e.kab)+' • '+esc(e.jenis)+' • Petugas: '+esc(e.petugas)+'</div></div>'+badge(e.hasil)+'</div>'
+  +'<div class="sync-meta">'+syncBadge(e)+'<span class="meta">ke Sheets “'+esc(SYNC_SHEET_NAME)+'” — Data PSAT</span></div>'
+  +'<div class="kv"><div><small>Jenis Lokasi</small><strong>'+esc(e.jenisLokasi)+'</strong></div><div><small>Harga / Stok</small><strong>'+fmtRp(e.harga)+' • '+(e.volume?e.volume+" kg":"—")+'</strong></div><div><small>Izin</small><strong>'+esc(e.izin)+(e.noIzin?" • "+esc(e.noIzin):"")+'</strong></div><div><small>Sampel Lab</small><strong>'+(e.sampel==="Ya"?("Ya — "+esc(e.uji)):"Tidak")+'</strong></div></div>'
+  +(e.temuan?'<p style="font-size:14px;margin:10px 0 0"><strong>Temuan:</strong> '+esc(e.temuan)+'</p>':"")
+  +(e.tindak?'<p style="font-size:14px;margin:4px 0 0"><strong>Tindak lanjut:</strong> '+esc(e.tindak)+'</p>':"")
+  +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(e.syncStatus!=="synced"?'<button class="btn btn-ghost btn-sm" onclick="retryEntry('+e.id+')">↻ Kirim Ulang Sinkron</button>':"")+'<button class="btn btn-ghost btn-sm" onclick="delEntry('+e.id+')">Hapus entri</button></div></article>';
+}
+function delEntry(id){entries=entries.filter(function(e){return e.id!==id});render();toast("Entri dihapus dari sesi ini.")}
+function filtered(){
+  var q=$("q").value.toLowerCase(),fj=$("fJenis").value,fh=$("fHasil").value,fk=$("fKab").value;
+  return entries.filter(function(e){
+    if(fj&&e.jenis!==fj)return false; if(fh&&e.hasil!==fh)return false; if(fk&&e.kab!==fk)return false;
+    if(q&&!(e.lokasi+" "+e.komoditas+" "+e.petugas+" "+e.kab).toLowerCase().includes(q))return false; return true;
+  });
+}
+function renderData(){
+  var rows=filtered(); var tw=$("tableWrap"),lw=$("listWrap");
+  if(!entries.length){tw.innerHTML="";lw.innerHTML='<div class="empty">Belum ada data. Tambahkan lewat tab Input Data.</div>';return}
+  if(!rows.length){tw.innerHTML="";lw.innerHTML='<div class="empty">Tidak ada data yang cocok dengan filter.</div>';return}
+  tw.innerHTML='<table><thead><tr><th>Tanggal</th><th>Lokasi</th><th>Komoditas</th><th>Harga</th><th>Izin</th><th>Sampel</th><th>Hasil</th><th>Sinkron</th></tr></thead><tbody>'
+    +rows.map(function(e){return'<tr><td>'+esc(e.tanggal)+'<br><span style="color:var(--muted)">'+esc(e.jenis)+'</span></td><td><strong>'+esc(e.lokasi)+'</strong><br>'+esc(e.kab)+'</td><td>'+esc(e.komoditas)+'</td><td>'+fmtRp(e.harga)+'</td><td>'+esc(e.izin)+'</td><td>'+esc(e.sampel)+'</td><td>'+badge(e.hasil)+'</td><td>'+syncBadge(e)+'</td></tr>'}).join("")+'</tbody></table>';
+  lw.innerHTML=rows.map(itemHtml).join("");
+}
+["q","fJenis","fHasil","fKab"].forEach(function(id){$(id).addEventListener("input",renderData);$(id).addEventListener("change",renderData)});
+$("form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var e={id:Date.now(),syncStatus:"pending",jenis:jenisVal,tanggal:$("tanggal").value,petugas:$("petugas").value,kab:$("kab").value,jenisLokasi:$("jenisLokasi").value,lokasi:$("lokasi").value.trim(),alamat:$("alamat").value.trim(),komoditas:$("komoditas").value,asal:$("asal").value.trim(),volume:$("volume").value,harga:$("harga").value,kondisi:$("kondisi").value,label:$("label").value,izin:$("izin").value,noIzin:$("noIzin").value.trim(),sampel:$("sampel").value,uji:$("uji").value,hasil:$("hasil").value,temuan:$("temuan").value.trim(),tindak:$("tindak").value.trim()};
+  if(!e.lokasi||!e.hasil){toast("Lengkapi lokasi dan hasil penilaian dulu ya.");return}
+  entries.unshift(e); render(); toast("⏳ Tersimpan — menyinkronkan ke Sheets: "+e.komoditas+" di "+e.lokasi+" …",3600);
+  $("lokasi").value="";$("temuan").value="";$("tindak").value="";$("noIzin").value="";window.scrollTo({top:0,behavior:"smooth"});
+  syncEntry(e);
+});
+$("btnSyncRetry").addEventListener("click",retryPending);
+$("btnCsv").addEventListener("click",function(){
+  if(!entries.length){toast("Belum ada data untuk diunduh.");return}
+  var head=["Tanggal","Jenis Pengawasan","Petugas","Kabupaten/Kota","Jenis Lokasi","Nama Lokasi","Alamat","Komoditas","Asal","Volume (kg)","Harga (Rp/kg)","Kondisi","Kemasan/Label","Izin/Sertifikat","No Izin","Ambil Sampel","Parameter Uji","Hasil","Temuan","Tindak Lanjut"];
+  function q(v){return'"'+String(v||"").replace(/"/g,'""')+'"'}
+  var csv=[head.map(q).join(",")].concat(entries.map(function(e){return[e.tanggal,e.jenis,e.petugas,e.kab,e.jenisLokasi,e.lokasi,e.alamat,e.komoditas,e.asal,e.volume,e.harga,e.kondisi,e.label,e.izin,e.noIzin,e.sampel,e.uji,e.hasil,e.temuan,e.tindak].map(q).join(",")})).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="pendataan-psat-"+($("tanggal").value||"rekap")+".csv";a.click();URL.revokeObjectURL(a.href);toast("CSV cadangan diunduh — data utama sudah tersinkron otomatis ke Sheets bila statusnya Tersinkron.");
+});
+$("btnWa").addEventListener("click",function(){
+  if(!entries.length){toast("Belum ada data untuk direkap.");return}
+  var ok=entries.filter(function(e){return e.hasil==="Memenuhi Syarat"}).length;
+  var txt="*REKAP PENGAWASAN PSAT — Maluku Utara*\nTotal pendataan: "+entries.length+"\nMemenuhi syarat: "+ok+"\nSampel diambil: "+entries.filter(function(e){return e.sampel==="Ya"}).length+"\nPerlu tindak lanjut / tidak memenuhi: "+entries.filter(function(e){return e.hasil==="Perlu Tindak Lanjut"||e.hasil==="Tidak Memenuhi Syarat"}).length+"\n\n"+entries.slice(0,10).map(function(e,i){return(i+1)+". "+e.komoditas+" — "+e.lokasi+" ("+e.kab+") — "+e.hasil}).join("\n");
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast("Rekap disalin — tempel ke WhatsApp / laporan.")})}else{toast("Clipboard tidak tersedia di browser ini.")}
+});
+render();
+</script>
+</body>
+</html>
