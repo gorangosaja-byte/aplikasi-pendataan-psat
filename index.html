@@ -1,339 +1,2304 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="auto">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#166534" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0d1410" media="(prefers-color-scheme: dark)"/>
+<meta name="description" content="Aplikasi web pendataan pengawasan Pangan Segar Asal Tumbuhan (PSAT) pra-pasar dan post-market oleh UPTD BPMKP, Dinas Pangan Provinsi Maluku Utara."/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Pendataan PSAT"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23166534'/%3E%3Cpath d='M32 14c-11 4-17 13-16 25 1 6 5 10 12 11-1-7 1-14 7-20-3 7-3 14-1 20 8-1 14-8 14-18 0-8-6-15-16-18Z' fill='%23dcfce7'/%3E%3Cpath d='M31 50V30' stroke='%23166534' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"/>
 <title>Aplikasi Pendataan PSAT — Maluku Utara</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f0; --surface:#ffffff; --surface2:#eef3ec; --ink:#17251b; --muted:#5c6d60; --line:#dde5dc;
-  --green:#166534; --green2:#15803d; --green-soft:#dcfce7; --amber:#92400e; --amber-bg:#fef3c7; --red:#991b1b; --red-bg:#fee2e2; --blue:#1e40af; --blue-bg:#dbeafe;
-  --radius:16px; --shadow:0 4px 24px rgba(22,101,52,.08);
+  --bg:#f3f5ee;
+  --surface:#ffffff;
+  --surface2:#ebf0e7;
+  --surface3:#e2eadf;
+  --ink:#142318;
+  --muted:#536657;
+  --line:#d7e1d5;
+  --line-strong:#b8cbb6;
+  --green:#166534;
+  --green2:#15803d;
+  --green-hover:#14532d;
+  --on-green:#ffffff;
+  --green-soft:#dcfce7;
+  --green-soft-ink:#14532d;
+  --amber:#92400e;
+  --amber-bg:#fef3c7;
+  --amber-line:#fcd34d;
+  --red:#991b1b;
+  --red-bg:#fee2e2;
+  --red-line:#fca5a5;
+  --blue:#1e40af;
+  --blue-bg:#dbeafe;
+  --blue-line:#93c5fd;
+  --teal:#115e59;
+  --teal-bg:#ccfbf1;
+  --radius:16px;
+  --radius-lg:20px;
+  --shadow-sm:0 1px 2px rgba(20,35,24,.04),0 2px 8px rgba(20,35,24,.04);
+  --shadow:0 2px 6px rgba(20,35,24,.04),0 10px 28px rgba(22,101,52,.07);
+  --focus-ring:0 0 0 3px color-mix(in srgb,var(--green) 24%,transparent);
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#0e1510;--surface:#18211a;--surface2:#1f2c21;--ink:#e9f2ea;--muted:#9db0a2;--line:#2a3a2d;--green:#4ade80;--green2:#22c55e;--green-soft:#14532d;--amber-bg:#451a03;--amber:#fcd34d;--red-bg:#450a0a;--red:#fca5a5;--blue-bg:#172554;--blue:#93c5fd;--shadow:none}
+  :root[data-theme="auto"]{
+    --bg:#0d1410;
+    --surface:#162019;
+    --surface2:#1e2b21;
+    --surface3:#263629;
+    --ink:#ebf4ec;
+    --muted:#9ab09f;
+    --line:#28382c;
+    --line-strong:#3b5140;
+    --green:#4ade80;
+    --green2:#22c55e;
+    --green-hover:#86efac;
+    --on-green:#072011;
+    --green-soft:#123822;
+    --green-soft-ink:#86efac;
+    --amber:#fcd34d;
+    --amber-bg:#3b2206;
+    --amber-line:#78450a;
+    --red:#fca5a5;
+    --red-bg:#3f1212;
+    --red-line:#7f1d1d;
+    --blue:#93c5fd;
+    --blue-bg:#142347;
+    --blue-line:#1e3a8a;
+    --teal:#5eead4;
+    --teal-bg:#113633;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --shadow:0 4px 20px rgba(0,0,0,.28);
+  }
 }
-*{box-sizing:border-box} body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:var(--green)} button,input,select,textarea{font:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;gap:12px;align-items:center}.mark{width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px;flex-shrink:0}
-.brand b{font-size:15px;line-height:1.2;display:block}.brand span{font-size:12px;color:var(--muted)}
-.pill{font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green);padding:7px 10px;border-radius:999px;white-space:nowrap}
-.hero{padding:28px 0 8px}.hero h1{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:720px}
-.hero h1 em{color:var(--green);font-style:normal}.hero p{color:var(--muted);max-width:680px;margin:12px 0 0;font-size:15.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-.stat small{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.stat strong{font-size:30px;display:block;line-height:1;margin:6px 0 2px}.stat span{font-size:13px;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.tab{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
-@media(prefers-color-scheme:dark){.tab.active{color:#0e1510}}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
-.card h2{margin:0 0 4px;font-size:19px}.card h3{margin:22px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
-.sub{color:var(--muted);font-size:14px;margin:0}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
-.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}label i{color:#dc2626;font-style:normal}
-input,select,textarea{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:46px}textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;cursor:pointer;min-height:48px}.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
-.btn{border:none;cursor:pointer;border-radius:12px;padding:13px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--green);color:#fff;width:100%}.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:9px 12px;min-height:40px;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{flex:1;min-width:140px}
-.item{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--surface)}
-.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item h4{margin:0;font-size:15px}.meta{font-size:13px;color:var(--muted)}
-.badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}.b-ok{background:var(--green-soft);color:var(--green)}.b-warn{background:var(--amber-bg);color:var(--amber)}.b-bad{background:var(--red-bg);color:var(--red)}.b-blue{background:var(--blue-bg);color:var(--blue)}
-.empty{text-align:center;padding:36px 16px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted)}
-.bar-row{display:grid;grid-template-columns:130px 1fr 36px;gap:10px;align-items:center;font-size:13px;margin:8px 0}.bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:999px}
-.check{list-style:none;padding:0;margin:0}.check li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}.check li:last-child{border:none}.check b{min-width:22px;height:22px;background:var(--green-soft);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0;margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50;max-width:92vw;text-align:center}
-.foot{margin-top:28px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
-.hidden{display:none!important}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kv div{background:var(--surface2);border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.kv strong{font-size:13.5px}
-.sync-box{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:13.5px;line-height:1.5}
-.sync-box strong{color:var(--green)}
-.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--green2) 18%,transparent)}
+:root[data-theme="dark"]{
+  --bg:#0d1410;
+  --surface:#162019;
+  --surface2:#1e2b21;
+  --surface3:#263629;
+  --ink:#ebf4ec;
+  --muted:#9ab09f;
+  --line:#28382c;
+  --line-strong:#3b5140;
+  --green:#4ade80;
+  --green2:#22c55e;
+  --green-hover:#86efac;
+  --on-green:#072011;
+  --green-soft:#123822;
+  --green-soft-ink:#86efac;
+  --amber:#fcd34d;
+  --amber-bg:#3b2206;
+  --amber-line:#78450a;
+  --red:#fca5a5;
+  --red-bg:#3f1212;
+  --red-line:#7f1d1d;
+  --blue:#93c5fd;
+  --blue-bg:#142347;
+  --blue-line:#1e3a8a;
+  --teal:#5eead4;
+  --teal-bg:#113633;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 4px 20px rgba(0,0,0,.28);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(900px 420px at 8% -10%,color-mix(in srgb,var(--green-soft) 55%,transparent),transparent 65%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-60px;left:16px;z-index:100;background:var(--green);color:var(--on-green);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}
+.icon{width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.icon-sm{width:15px;height:15px}
+.icon-lg{width:22px;height:22px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Top Bar */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{
+  max-width:1180px;margin:0 auto;
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.mark{
+  width:42px;height:42px;border-radius:12px;
+  background:var(--green);color:var(--on-green);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:var(--shadow-sm);
+}
+.brand-text{min-width:0}
+.brand b{font-size:15px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.status-pill{
+  font-size:12px;font-weight:700;
+  padding:7px 11px;border-radius:999px;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid transparent;transition:background .2s,color .2s,border-color .2s;
+  background:var(--green-soft);color:var(--green-soft-ink);
+}
+.status-pill.is-offline{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.status-pill.is-syncing{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+.status-pill.is-pending{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+.status-pill.is-syncing .status-dot{animation:spin 1s linear infinite;border-radius:2px;width:9px;height:9px;background:transparent;border:2px solid currentColor;border-top-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.icon-btn:hover{background:var(--surface2);border-color:var(--line-strong)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 44px}
+.hero{padding:22px 0 6px}
+.hero h1{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(26px,4.4vw,40px);
+  font-weight:700;
+  line-height:1.08;
+  margin:0;
+  letter-spacing:-.022em;
+  max-width:740px;
+}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{color:var(--muted);max-width:700px;margin:10px 0 0;font-size:14.5px}
+
+/* KPI Strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;gap:10px}}
+.stat{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:4px;
+  transition:border-color .15s,transform .15s;
+}
+.stat:hover{border-color:var(--line-strong)}
+.stat-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat small{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.stat-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface2);color:var(--green);flex-shrink:0}
+.stat strong{font-size:clamp(24px,3.2vw,30px);line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.is-alert .stat-ico{background:var(--amber-bg);color:var(--amber)}
+.stat.is-alert strong{color:var(--amber)}
+
+/* Tabs */
+.tabs{
+  display:inline-flex;gap:6px;flex-wrap:wrap;
+  background:var(--surface2);border:1px solid var(--line);
+  padding:5px;border-radius:14px;
+  margin:4px 0 18px;max-width:100%;
+}
+.tab{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:9px 15px;border-radius:10px;font-weight:700;font-size:14px;
+  cursor:pointer;min-height:42px;display:inline-flex;align-items:center;gap:7px;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.tab:hover:not(.active){color:var(--ink);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.tab.active{background:var(--green);color:var(--on-green);box-shadow:var(--shadow-sm)}
+.tab:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.tab-badge{
+  font-size:11px;font-weight:800;min-width:20px;height:20px;padding:0 6px;
+  border-radius:999px;display:inline-grid;place-items:center;
+  background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.tab.active .tab-badge{background:color-mix(in srgb,var(--on-green) 20%,transparent);color:var(--on-green)}
+.tab-badge.has-pending{background:var(--amber-bg);color:var(--amber)}
+
+/* Grids & Cards */
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.side-stack{display:flex;flex-direction:column;gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:20px;
+  box-shadow:var(--shadow);
+}
+@media(max-width:520px){.card{padding:16px;border-radius:16px}}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.card h2{margin:0;font-size:18.5px;letter-spacing:-.015em;line-height:1.25}
+.card h3{margin:20px 0 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--green);display:flex;align-items:center;gap:8px}
+.sec-num{
+  width:22px;height:22px;border-radius:6px;
+  background:var(--green-soft);color:var(--green-soft-ink);
+  display:inline-grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.sub{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+.muted{color:var(--muted)}
+
+/* Edit Banner */
+.edit-banner{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-line);
+  border-radius:12px;padding:12px 14px;margin-top:12px;font-size:13.5px;
+}
+.edit-banner strong{display:block;margin-bottom:2px}
+
+/* Forms */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+.field.is-dimmed{opacity:.65}
+label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;justify-content:space-between}
+label .req{color:#dc2626;font-style:normal}
+label .opt-hint{font-size:11.5px;font-weight:500;color:var(--muted)}
+input,select,textarea{
+  width:100%;padding:11px 12px;
+  border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);
+  min-height:46px;font-size:15px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+  scroll-margin-top:90px;
+}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){border-color:var(--line-strong)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:var(--focus-ring)}
+input:disabled,select:disabled,textarea:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+.field.needs-attention input,.field.needs-attention select,.field.needs-attention textarea{border-color:var(--amber-line);background:color-mix(in srgb,var(--amber-bg) 35%,var(--surface))}
+.field-hint{font-size:12px;color:var(--muted);margin:1px 0 0}
+.field-hint.warn{color:var(--amber);font-weight:600}
+.field-hint.good{color:var(--green);font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.seg button{
+  padding:11px 12px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+  font-weight:700;font-size:14.5px;cursor:pointer;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,border-color .15s,color .15s,transform .08s;
+}
+.seg button:hover:not(.on){border-color:var(--line-strong);background:var(--surface3)}
+.seg button.on{background:var(--green);color:var(--on-green);border-color:var(--green);box-shadow:var(--shadow-sm)}
+.seg button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.seg button:active{transform:scale(.98)}
+.toggle-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--line);
+  margin-top:14px;font-size:13.5px;cursor:pointer;user-select:none;
+}
+.toggle-row input[type="checkbox"]{width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.sub-extra{margin-top:6px;animation:fadeSlide .18s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Buttons */
+.btn{
+  border:1px solid transparent;cursor:pointer;border-radius:12px;
+  padding:11px 16px;font-weight:700;font-size:14px;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,border-color .15s,color .15s,transform .08s,opacity .15s;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--green);color:var(--on-green)}
+.btn-primary:hover:not(:disabled){background:var(--green-hover)}
+.btn-ghost{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover:not(:disabled){background:var(--surface3);border-color:var(--line-strong)}
+.btn-danger{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.btn-danger:hover:not(:disabled){filter:brightness(.96)}
+.btn-sm{padding:7px 11px;min-height:36px;font-size:12.5px;border-radius:9px}
+.btn-block{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions-form .btn-primary{flex:1.8;min-width:200px}
+.actions-form .btn-ghost{flex:0.8;min-width:130px}
+
+/* Sync Box */
+.sync-box{
+  display:flex;gap:11px;align-items:flex-start;
+  background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);
+  border-radius:12px;padding:12px 14px;margin-top:14px;
+  font-size:13px;line-height:1.5;color:var(--ink);
+}
+.sync-box strong{color:var(--green-soft-ink)}
+.sync-box.is-offline{background:var(--amber-bg);border-color:var(--amber-line)}
+.sync-box.is-offline strong{color:var(--amber)}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:5px}
+.sync-box.is-offline .sync-dot{background:var(--amber)}
+
+/* Filter & Toolbar */
+.toolbar{
+  display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:8px;margin:14px 0 10px;
+}
+@media(max-width:920px){.toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.toolbar{grid-template-columns:1fr}}
+.toolbar input,.toolbar select{min-height:42px;padding:8px 11px;font-size:13.5px}
+.toolbar-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;font-size:13px;color:var(--muted);
+}
+.view-switch{
+  display:inline-flex;background:var(--surface2);border:1px solid var(--line);
+  border-radius:10px;padding:3px;gap:2px;
+}
+.view-switch button{
+  border:none;background:transparent;color:var(--muted);
+  padding:5px 10px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;min-height:30px;
+}
+.view-switch button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.data-kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px;
+}
+@media(max-width:700px){.data-kpis{grid-template-columns:1fr 1fr}}
+.dkpi{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dkpi small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.dkpi strong{font-size:17px;font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.action-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.action-bar .btn{flex:1;min-width:145px;min-height:42px;padding:9px 12px;font-size:13px}
+.sync-summary{
+  font-size:13px;color:var(--muted);background:var(--surface2);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Manage Drawer */
+details.manage{
+  margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);
+}
+details.manage summary{
+  padding:11px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+details.manage summary::-webkit-details-marker{display:none}
+details.manage summary:hover{color:var(--ink)}
+details.manage[open] summary{border-bottom:1px solid var(--line);color:var(--ink)}
+.manage-body{padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Items / Cards */
+.item{
+  border:1px solid var(--line);border-radius:14px;padding:14px;
+  margin-bottom:10px;background:var(--surface);
+  transition:border-color .15s;
+}
+.item:last-child{margin-bottom:0}
+.item:hover{border-color:var(--line-strong)}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h4{margin:0;font-size:14.5px;line-height:1.3}
+.meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.badge{
+  font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:4px;line-height:1.2;
+}
+.b-ok{background:var(--green-soft);color:var(--green-soft-ink)}
+.b-warn{background:var(--amber-bg);color:var(--amber)}
+.b-bad{background:var(--red-bg);color:var(--red)}
+.b-blue{background:var(--blue-bg);color:var(--blue)}
+.b-teal{background:var(--teal-bg);color:var(--teal)}
 .sync-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.sync-summary{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:0 0 14px}
-@media print{.top,.tabs,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none}}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+@media(max-width:440px){.kv{grid-template-columns:1fr}}
+.kv div{background:var(--surface2);border-radius:9px;padding:7px 10px}
+.kv small{display:block;color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kv strong{font-size:13px;word-break:break-word}
+.item-note{font-size:13px;margin:8px 0 0;line-height:1.45}
+.item-actions{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+
+/* Table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+th{
+  text-align:left;padding:10px 10px;
+  background:var(--surface2);border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  white-space:nowrap;
+}
+td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+.td-actions{display:flex;gap:4px;flex-wrap:nowrap}
+
+/* Charts */
+.bar-row{
+  display:grid;grid-template-columns:138px 1fr 32px;gap:10px;align-items:center;
+  font-size:12.5px;margin:7px 0;
+  border:none;background:transparent;width:100%;text-align:left;padding:4px 6px;
+  border-radius:8px;cursor:pointer;color:inherit;transition:background .15s;
+}
+.bar-row:hover{background:var(--surface2)}
+.bar-row-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bar{height:9px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s ease}
+.bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+.stack-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface2);margin:10px 0 8px}
+.stack-bar span{display:block;height:100%;transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--muted)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+
+/* Empty State */
+.empty{
+  text-align:center;padding:34px 16px;
+  border:1.5px dashed var(--line-strong);border-radius:14px;
+  color:var(--muted);font-size:13.5px;line-height:1.6;
+}
+.empty strong{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px}
+
+/* Checklist & Guide */
+.progress-wrap{margin:12px 0 6px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px;gap:8px}
+.progress-bar{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.progress-bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s ease}
+.check-list{list-style:none;padding:0;margin:8px 0 0}
+.check-list li{border-bottom:1px solid var(--line)}
+.check-list li:last-child{border-bottom:none}
+.check-item{
+  display:flex;gap:11px;align-items:flex-start;padding:11px 4px;
+  cursor:pointer;font-weight:400;line-height:1.45;
+}
+.check-item input[type="checkbox"]{width:20px;height:20px;min-height:20px;margin:2px 0 0;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.check-item.is-done strong{text-decoration:line-through;color:var(--muted)}
+.step-list{list-style:none;padding:0;margin:10px 0 0}
+.step-list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.step-list li:last-child{border:none}
+.step-badge{
+  min-width:24px;height:24px;border-radius:50%;
+  background:var(--green-soft);color:var(--green-soft-ink);
+  display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px;
+}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:560px){.ref-grid{grid-template-columns:1fr}}
+.ref-box{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px}
+.ref-box strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.callout{
+  background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);
+  border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px;line-height:1.5;
+}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(10,20,12,.52);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:16px;
+}
+.modal{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:22px;width:100%;max-width:440px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  animation:fadeSlide .18s ease;
+}
+.modal h3{margin:0 0 6px;font-size:18px;color:var(--ink);text-transform:none;letter-spacing:-.01em}
+.modal p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));
+  background:var(--ink);color:var(--bg);
+  padding:11px 16px;border-radius:12px;
+  font-weight:700;font-size:13.5px;line-height:1.35;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  z-index:90;max-width:min(92vw,480px);
+  display:flex;align-items:center;gap:10px;
+  transition:opacity .2s,transform .2s;
+}
+.toast.is-ok{background:#14532d;color:#f0fdf4}
+.toast.is-warn{background:#78350f;color:#fef3c7}
+.toast.is-err{background:#7f1d1d;color:#fee2e2}
+.toast-action{
+  background:rgba(255,255,255,.18);color:inherit;border:none;
+  border-radius:7px;padding:5px 9px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;
+}
+
+.foot{margin-top:28px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
+.hidden{display:none!important}
+.print-header{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+@media print{
+  .top,.tabs,.no-print,.toast,.modal-backdrop,.hero,.stats{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .wrap{max-width:100%;padding:0}
+  .card{box-shadow:none!important;border:none!important;padding:0!important;background:#fff!important}
+  #view-data{display:block!important}
+  #view-input,#view-panduan{display:none!important}
+  .print-header{display:block!important;margin-bottom:14px;border-bottom:2px solid #166534;padding-bottom:10px}
+  .print-header h1{margin:0;font-size:18px;font-family:"Plus Jakarta Sans",sans-serif}
+  .print-header p{margin:3px 0 0;font-size:11.5px;color:#444}
+  .table-scroll{border:none;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  th{background:#f0f4ee!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .col-actions,.td-actions{display:none!important}
+  #listWrap{display:none!important}
+  #tableWrap{display:block!important}
+  .data-kpis{grid-template-columns:repeat(4,1fr)!important}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <div class="brand"><div class="mark">🌱</div><div><b>Aplikasi Pendataan PSAT</b><span>UPTD BPMKP • Dinas Pangan Prov. Maluku Utara</span></div></div>
-  <span class="pill">🟢 Sinkron Otomatis Aktif</span>
-</div></header>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
 
-<div class="wrap">
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <b>Aplikasi Pendataan PSAT</b>
+        <span>UPTD BPMKP • Dinas Pangan Prov. Maluku Utara</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="netPill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="netPillText">Sinkron Aktif</span>
+      </span>
+      <button type="button" class="icon-btn" id="btnTheme" aria-label="Ganti tema tampilan" title="Tema: Otomatis">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="mainContent">
   <section class="hero">
     <h1>Catat pengawasan PSAT di lapangan, <em>langsung dari HP.</em></h1>
-    <p>Untuk tim Seksi Manajemen Mutu OKKPD — pendataan pelaku usaha, pasar modern &amp; tradisional, dan pengambilan sampel di lokasi. Setiap kali petugas menekan Simpan, data langsung tersinkron otomatis ke Google Sheets “Rekap Pendataan PSAT — Maluku Utara”. Unduh CSV tetap tersedia sebagai cadangan.</p>
+    <p>Untuk tim Seksi Manajemen Mutu OKKPD — pendataan pelaku usaha, pasar modern &amp; tradisional, dan pengambilan sampel di lokasi. Data tersimpan otomatis di perangkat agar aman saat sinyal lemah, lalu tersinkron langsung ke Google Sheets <strong>“Rekap Pendataan PSAT — Maluku Utara”</strong>.</p>
   </section>
 
-  <section class="stats" aria-label="Ringkasan">
-    <div class="stat"><small>Total Pendataan</small><strong id="sTotal">0</strong><span>kunjungan tercatat sesi ini</span></div>
-    <div class="stat"><small>Memenuhi Syarat</small><strong id="sOk">0</strong><span id="sOkPct">— dari total dinilai</span></div>
-    <div class="stat"><small>Sampel Diambil</small><strong id="sSampel">0</strong><span>untuk uji laboratorium</span></div>
-    <div class="stat"><small>Perlu Tindak Lanjut</small><strong id="sTl">0</strong><span>temuan belum tuntas</span></div>
+  <section class="stats" aria-label="Ringkasan pendataan">
+    <div class="stat">
+      <div class="stat-head"><small>Total Pendataan</small><span class="stat-ico" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span></div>
+      <strong id="sTotal" class="tnum">0</strong>
+      <span id="sPendingHint">tersimpan di perangkat ini</span>
+    </div>
+    <div class="stat">
+      <div class="stat-head"><small>Memenuhi Syarat</small><span class="stat-ico" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span></div>
+      <strong id="sOk" class="tnum">0</strong>
+      <span id="sOkPct">— dari total dinilai</span>
+    </div>
+    <div class="stat">
+      <div class="stat-head"><small>Sampel Diambil</small><span class="stat-ico" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.5 15h7"/></svg></span></div>
+      <strong id="sSampel" class="tnum">0</strong>
+      <span>untuk uji laboratorium</span>
+    </div>
+    <div class="stat" id="statTlCard">
+      <div class="stat-head"><small>Perlu Tindak Lanjut</small><span class="stat-ico" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <strong id="sTl" class="tnum">0</strong>
+      <span>temuan belum tuntas</span>
+    </div>
   </section>
 
-  <nav class="tabs no-print" role="tablist">
-    <button class="tab active" data-tab="input">＋ Input Data</button>
-    <button class="tab" data-tab="data">📋 Data &amp; Rekap</button>
-    <button class="tab" data-tab="panduan">📖 Panduan &amp; Checklist</button>
+  <nav class="tabs no-print" role="tablist" aria-label="Menu aplikasi">
+    <button type="button" class="tab active" role="tab" id="tab-input" aria-selected="true" aria-controls="view-input" data-tab="input">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      <span>Input Data</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-data" aria-selected="false" aria-controls="view-data" data-tab="data">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      <span>Data &amp; Rekap</span>
+      <span class="tab-badge" id="tabDataBadge">0</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-panduan" aria-selected="false" aria-controls="view-panduan" data-tab="panduan">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Panduan &amp; Checklist</span>
+    </button>
   </nav>
 
-  <!-- INPUT -->
-  <section id="view-input">
+  <!-- VIEW: INPUT -->
+  <section id="view-input" role="tabpanel" aria-labelledby="tab-input">
     <div class="grid">
-      <form class="card" id="form">
-        <h2>Formulir Pengawasan</h2>
-        <p class="sub">Isi sesuai kondisi di lokasi. Tanda <i style="color:#dc2626">*</i> wajib diisi.</p>
-
-        <h3>1 — Kunjungan</h3>
-        <div style="margin-bottom:12px"><label>Jenis Pengawasan <i>*</i></label><div class="seg" id="segJenis" style="margin-top:6px">
-          <button type="button" class="on" data-v="Pra-pasar">🌾 Pra-pasar</button>
-          <button type="button" data-v="Post-market">🏪 Post-market</button>
-        </div></div>
-        <div class="fgrid">
-          <div class="field"><label for="tanggal">Tanggal <i>*</i></label><input type="date" id="tanggal" required value="2026-12-04"></div>
-          <div class="field"><label for="petugas">Petugas <i>*</i></label><select id="petugas" required>
-            <option value="">— Pilih petugas —</option><option>Rudi Abbas</option><option>Rizal</option><option>Marlia</option><option>Rahayu</option><option>Achmad</option><option>Fitri</option><option>Rugaya</option><option>Erni</option><option>Fahria</option><option>Romi</option><option>Edi</option><option>Rizki</option><option>Lidya</option><option>Ibnu</option><option>Ikbal</option><option>Cido</option><option>Rofita</option><option>Irsyad</option><option>Petugas Kab/Kota</option><option>Lainnya</option>
-          </select></div>
-          <div class="field"><label for="kab">Kabupaten / Kota <i>*</i></label><select id="kab" required>
-            <option value="">— Pilih —</option><option>Kota Ternate</option><option>Kota Tidore Kepulauan</option><option>Halmahera Barat</option><option>Halmahera Tengah</option><option>Halmahera Timur</option><option>Halmahera Selatan</option><option>Halmahera Utara</option><option>Kepulauan Sula</option><option>Pulau Morotai</option><option>Pulau Taliabu</option>
-          </select></div>
-          <div class="field"><label for="jenisLokasi">Jenis Lokasi <i>*</i></label><select id="jenisLokasi" required>
-            <option value="">— Pilih —</option><option>Pasar Tradisional</option><option>Pasar Modern / Ritel</option><option>Distributor</option><option>Rumah Kemas</option><option>Pelaku Usaha / Petani</option><option>Gudang / Bulog</option><option>Gerakan Pangan Murah</option><option>Lainnya</option>
-          </select></div>
-          <div class="field full"><label for="lokasi">Nama Lokasi / Usaha <i>*</i></label><input id="lokasi" required placeholder="cth. Pasar Gamalama, Toko …, UD …"></div>
-          <div class="field full"><label for="alamat">Kecamatan / Desa &amp; Alamat</label><input id="alamat" placeholder="cth. Ternate Tengah, Kel. Gamalama"></div>
+      <form class="card" id="form" novalidate>
+        <div class="card-head">
+          <div>
+            <h2 id="formTitle">Formulir Pengawasan</h2>
+            <p class="sub">Isi sesuai kondisi di lokasi. Tanda <span style="color:#dc2626">*</span> wajib diisi. Draf tersimpan otomatis.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetForm">Kosongkan Form</button>
         </div>
 
-        <h3>2 — Komoditas PSAT</h3>
-        <div class="fgrid">
-          <div class="field"><label for="komoditas">Komoditas <i>*</i></label><select id="komoditas" required>
-            <option value="">— Pilih komoditas —</option><option>Cabai Rawit Merah</option><option>Cabai Merah Besar</option><option>Cabai Merah Keriting</option><option>Bawang Merah</option><option>Bawang Putih</option><option>Tomat</option><option>Beras</option><option>Jagung</option><option>Kedelai</option><option>Kentang</option><option>Wortel</option><option>Sayuran Daun (bayam, kangkung, sawi)</option><option>Buah — Pisang</option><option>Buah — Mangga</option><option>Buah — Jeruk</option><option>Buah — Apel</option><option>Buah — Pir</option><option>Buah — Semangka</option><option>Buah — Melon</option><option>Buah — Buah Naga</option><option>Buah — Nanas</option><option>Buah — Anggur Hitam</option><option>Buah — Anggur Merah</option><option>Buah Lainnya</option><option>Sayur Lainnya</option>
-          </select></div>
-          <div class="field"><label for="asal">Asal / Daerah Pemasok</label><input id="asal" placeholder="cth. Tidore, Galela, Jawa Timur"></div>
-          <div class="field"><label for="volume">Volume / Stok (kg)</label><input type="number" id="volume" min="0" step="0.1" placeholder="0"></div>
-          <div class="field"><label for="harga">Harga (Rp / kg)</label><input type="number" id="harga" min="0" step="500" placeholder="0"></div>
-          <div class="field"><label for="kondisi">Kondisi Fisik</label><select id="kondisi"><option>Baik — segar</option><option>Sedang — sebagian layu</option><option>Buruk — busuk / rusak</option></select></div>
-          <div class="field"><label for="label">Kemasan &amp; Label</label><select id="label"><option>Sesuai</option><option>Tidak sesuai</option><option>Tidak berlabel</option><option>Tidak dikemas</option></select></div>
+        <div class="edit-banner hidden" id="editBanner" role="status">
+          <div>
+            <strong>Mode Edit Entri</strong>
+            <span id="editBannerText">Memperbarui data tersimpan di perangkat ini.</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelEdit">Batal</button>
         </div>
 
-        <h3>3 — Izin Edar &amp; Sertifikasi</h3>
+        <h3><span class="sec-num">1</span> Kunjungan</h3>
+        <div style="margin-bottom:12px">
+          <label><span>Jenis Pengawasan <i class="req">*</i></span></label>
+          <div class="seg" id="segJenis" role="group" aria-label="Jenis Pengawasan">
+            <button type="button" class="on" data-v="Pra-pasar" aria-pressed="true">Pra-pasar</button>
+            <button type="button" data-v="Post-market" aria-pressed="false">Post-market</button>
+          </div>
+        </div>
         <div class="fgrid">
-          <div class="field"><label for="izin">Status Izin / Sertifikat</label><select id="izin"><option>Belum ada</option><option>Prima 3</option><option>Prima 2</option><option>SPPB-PSAT</option><option>Health Certificate (HC)</option><option>PSAT-PDUK</option><option>PDUK-PD</option><option>Izin tidak berlaku / kedaluwarsa</option></select></div>
-          <div class="field"><label for="noIzin">Nomor Sertifikat / Izin</label><input id="noIzin" placeholder="— jika ada —"></div>
+          <div class="field">
+            <label for="tanggal"><span>Tanggal <i class="req">*</i></span></label>
+            <input type="date" id="tanggal" required>
+          </div>
+          <div class="field">
+            <label for="petugas"><span>Petugas <i class="req">*</i></span></label>
+            <select id="petugas" required></select>
+            <input type="text" id="petugasLain" class="sub-extra hidden" placeholder="Tulis nama petugas…" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="kab"><span>Kabupaten / Kota <i class="req">*</i></span></label>
+            <select id="kab" required></select>
+          </div>
+          <div class="field">
+            <label for="jenisLokasi"><span>Jenis Lokasi <i class="req">*</i></span></label>
+            <select id="jenisLokasi" required></select>
+            <input type="text" id="jenisLokasiLain" class="sub-extra hidden" placeholder="Sebutkan jenis lokasi…" maxlength="80">
+          </div>
+          <div class="field full">
+            <label for="lokasi"><span>Nama Lokasi / Usaha <i class="req">*</i></span></label>
+            <input id="lokasi" required placeholder="cth. Pasar Gamalama, Toko …, UD …" maxlength="120" autocomplete="organization">
+          </div>
+          <div class="field full">
+            <label for="alamat"><span>Kecamatan / Desa &amp; Alamat</span><span class="opt-hint">opsional</span></label>
+            <input id="alamat" placeholder="cth. Ternate Tengah, Kel. Gamalama" maxlength="180">
+          </div>
         </div>
 
-        <h3>4 — Sampel &amp; Hasil</h3>
+        <h3><span class="sec-num">2</span> Komoditas PSAT</h3>
         <div class="fgrid">
-          <div class="field"><label for="sampel">Ambil Sampel Lab?</label><select id="sampel"><option value="Tidak">Tidak</option><option value="Ya">Ya — diambil</option></select></div>
-          <div class="field"><label for="uji">Parameter Uji</label><select id="uji"><option>—</option><option>Residu Pestisida</option><option>Formalin</option><option>Mikrobiologi (E. coli / Salmonella)</option><option>Logam Berat</option><option>Mutu Beras (kadar air, butir patah, dll)</option><option>Paket lengkap</option></select></div>
-          <div class="field full"><label for="hasil">Hasil Penilaian <i>*</i></label><select id="hasil" required><option value="">— Pilih hasil —</option><option>Memenuhi Syarat</option><option>Memenuhi Syarat Bersyarat</option><option>Tidak Memenuhi Syarat</option><option>Perlu Tindak Lanjut</option></select></div>
-          <div class="field full"><label for="temuan">Temuan di Lapangan</label><textarea id="temuan" placeholder="Tuliskan temuan: kondisi lapak, penyimpanan, pemisahan produk, kebersihan, dsb."></textarea></div>
-          <div class="field full"><label for="tindak">Tindak Lanjut / Rekomendasi</label><textarea id="tindak" placeholder="cth. Pembinaan label, perbaikan penyimpanan, penjadwalan sampling ulang 7 hari, dsb."></textarea></div>
+          <div class="field">
+            <label for="komoditas"><span>Komoditas <i class="req">*</i></span></label>
+            <select id="komoditas" required></select>
+            <input type="text" id="komoditasLain" class="sub-extra hidden" placeholder="Sebutkan nama buah/sayur…" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="asal"><span>Asal / Daerah Pemasok</span><span class="opt-hint">opsional</span></label>
+            <input id="asal" placeholder="cth. Tidore, Galela, Jawa Timur" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="volume"><span>Volume / Stok (kg)</span></label>
+            <input type="number" id="volume" min="0" step="0.1" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="harga"><span>Harga (Rp / kg)</span></label>
+            <input type="number" id="harga" min="0" step="500" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="field full hidden" id="nilaiStokWrap" style="margin-top:-4px">
+            <p class="field-hint good" id="nilaiStokHint"></p>
+          </div>
+          <div class="field">
+            <label for="kondisi"><span>Kondisi Fisik</span></label>
+            <select id="kondisi"></select>
+          </div>
+          <div class="field">
+            <label for="label"><span>Kemasan &amp; Label</span></label>
+            <select id="label"></select>
+          </div>
         </div>
 
-        <div class="sync-box" role="status" aria-live="polite">
+        <h3><span class="sec-num">3</span> Izin Edar &amp; Sertifikasi</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="izin"><span>Status Izin / Sertifikat</span></label>
+            <select id="izin"></select>
+          </div>
+          <div class="field" id="fieldNoIzin">
+            <label for="noIzin"><span>Nomor Sertifikat / Izin</span><span class="opt-hint" id="noIzinHint">jika ada</span></label>
+            <input id="noIzin" placeholder="— jika ada —" maxlength="100">
+          </div>
+        </div>
+
+        <h3><span class="sec-num">4</span> Sampel &amp; Hasil</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="sampel"><span>Ambil Sampel Lab?</span></label>
+            <select id="sampel">
+              <option value="Tidak">Tidak</option>
+              <option value="Ya">Ya — diambil</option>
+            </select>
+          </div>
+          <div class="field" id="fieldUji">
+            <label for="uji"><span>Parameter Uji <i class="req hidden" id="ujiReq">*</i></span></label>
+            <select id="uji"></select>
+          </div>
+          <div class="field full">
+            <label for="hasil"><span>Hasil Penilaian <i class="req">*</i></span></label>
+            <select id="hasil" required></select>
+          </div>
+          <div class="field full" id="fieldTemuan">
+            <label for="temuan"><span>Temuan di Lapangan</span><span class="opt-hint" id="temuanHint">opsional</span></label>
+            <textarea id="temuan" placeholder="Tuliskan temuan: kondisi lapak, penyimpanan, pemisahan produk, kebersihan, dsb." maxlength="800"></textarea>
+          </div>
+          <div class="field full" id="fieldTindak">
+            <label for="tindak"><span>Tindak Lanjut / Rekomendasi</span><span class="opt-hint" id="tindakHint">opsional</span></label>
+            <textarea id="tindak" placeholder="cth. Pembinaan label, perbaikan penyimpanan, penjadwalan sampling ulang 7 hari, dsb." maxlength="800"></textarea>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="keepLocation">
+          <input type="checkbox" id="keepLocation" checked>
+          <span><strong>Pertahankan data kunjungan</strong> (tanggal, petugas, kab/kota, &amp; lokasi) untuk input komoditas berikutnya di tempat yang sama.</span>
+        </label>
+
+        <div class="sync-box" id="syncBox" role="status" aria-live="polite">
           <span class="sync-dot" aria-hidden="true"></span>
-          <div><strong>Sinkron otomatis aktif</strong> — setiap Simpan, data langsung terkirim ke Google Sheets <strong>“Rekap Pendataan PSAT — Maluku Utara”</strong> (tab Data PSAT).<br><span id="syncLine">Belum ada data sesi ini. Pastikan koneksi internet aktif saat menyimpan.</span></div>
+          <div>
+            <strong id="syncBoxTitle">Sinkron otomatis aktif</strong> — setiap Simpan, data langsung terkirim ke Google Sheets <strong>“Rekap Pendataan PSAT — Maluku Utara”</strong> (tab Data PSAT).
+            <br><span id="syncLine">Belum ada data tersimpan. Data juga dicadangkan di perangkat ini.</span>
+          </div>
         </div>
-        <div class="actions">
-          <button class="btn btn-primary" type="submit" id="btnSave">✓ Simpan &amp; Sinkronkan</button>
+
+        <div class="actions actions-form">
+          <button class="btn btn-primary" type="submit" id="btnSave">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span id="btnSaveText">Simpan &amp; Sinkronkan</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="btnSaveLocalOnly" title="Simpan ke perangkat dulu tanpa langsung mengirim ke Sheets">Simpan Draf Lokal</button>
         </div>
-        <p class="sub" style="margin-top:10px">Status tiap entri terlihat di daftar: <strong>Tersinkron</strong> bila pengiriman berhasil, <strong>Menunggu sinkron</strong> bila belum — entri yang menunggu bisa dikirim ulang dari tab Data &amp; Rekap. Unduh CSV tetap disarankan sebagai cadangan sebelum menutup halaman.</p>
+        <p class="sub" style="margin-top:10px">Entri yang berstatus <strong>Menunggu sinkron</strong> tersimpan aman di browser ini dan akan dikirim ulang otomatis saat sinyal kembali online, atau manual melalui tab <strong>Data &amp; Rekap</strong>.</p>
       </form>
 
-      <div>
-        <div class="card" style="margin-bottom:18px">
-          <h2>Terakhir Dicatat</h2><p class="sub">Entri terbaru muncul di sini. Semua entri ada di tab Data &amp; Rekap.</p>
-          <div id="recent" style="margin-top:14px"><div class="empty">Belum ada data sesi ini.<br>Mulai isi formulir di samping.</div></div>
-        </div>
+      <aside class="side-stack" aria-label="Ringkasan samping">
         <div class="card">
-          <h2>Sebaran per Kabupaten/Kota</h2><p class="sub">Berdasarkan data sesi ini.</p>
-          <div id="chartKab" style="margin-top:12px"><p class="sub">Belum ada data untuk ditampilkan.</p></div>
-          <h3 style="margin-top:20px">Komoditas Terbanyak</h3>
-          <div id="chartKom"><p class="sub">Belum ada data.</p></div>
+          <div class="card-head">
+            <div>
+              <h2>Terakhir Dicatat</h2>
+              <p class="sub">3 entri terbaru. Semua data ada di tab Data &amp; Rekap.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnJumpData">Lihat Semua</button>
+          </div>
+          <div id="recent" style="margin-top:12px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Ringkasan Visual</h2>
+          <p class="sub">Klik baris grafik untuk memfilter data terkait.</p>
+          <div id="chartHasilWrap" style="margin-top:12px"></div>
+          <h3 style="margin-top:18px">Sebaran per Kabupaten/Kota</h3>
+          <div id="chartKab"></div>
+          <h3 style="margin-top:18px">Komoditas Terbanyak</h3>
+          <div id="chartKom"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW: DATA -->
+  <section id="view-data" class="hidden" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <div class="print-header">
+        <h1>Rekap Pendataan Pengawasan PSAT — Provinsi Maluku Utara</h1>
+        <p>UPTD Balai Pengawasan Mutu dan Keamanan Pangan • Dinas Pangan Provinsi Maluku Utara</p>
+        <p id="printMeta"></p>
+      </div>
+
+      <div class="card-head no-print">
+        <div>
+          <h2>Data &amp; Rekap Pengawasan</h2>
+          <p class="sub">Cari, saring, sunting, unduh, dan bagikan rekap lapangan.</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="Pilih tampilan data">
+          <button type="button" id="vBtnTable" data-view="table">Tabel</button>
+          <button type="button" id="vBtnCards" data-view="cards">Kartu</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- DATA -->
-  <section id="view-data" class="hidden">
-    <div class="card">
-      <h2>Data &amp; Rekap Pengawasan</h2>
-      <p class="sub">Cari, saring, unduh, dan bagikan rekap. Tabel menyesuaikan layar HP — gulir di dalam kartu bila perlu, atau pakai tampilan daftar di bawahnya.</p>
       <div class="toolbar no-print">
-        <input id="q" type="search" placeholder="🔎 Cari lokasi, komoditas, petugas…">
-        <select id="fJenis"><option value="">Semua jenis</option><option>Pra-pasar</option><option>Post-market</option></select>
-        <select id="fHasil"><option value="">Semua hasil</option><option>Memenuhi Syarat</option><option>Memenuhi Syarat Bersyarat</option><option>Tidak Memenuhi Syarat</option><option>Perlu Tindak Lanjut</option></select>
-        <select id="fKab"><option value="">Semua kab/kota</option><option>Kota Ternate</option><option>Kota Tidore Kepulauan</option><option>Halmahera Barat</option><option>Halmahera Tengah</option><option>Halmahera Timur</option><option>Halmahera Selatan</option><option>Halmahera Utara</option><option>Kepulauan Sula</option><option>Pulau Morotai</option><option>Pulau Taliabu</option></select>
+        <input id="q" type="search" placeholder="Cari lokasi, komoditas, petugas, asal, temuan…">
+        <select id="fJenis" aria-label="Filter jenis pengawasan">
+          <option value="">Semua jenis</option>
+          <option>Pra-pasar</option>
+          <option>Post-market</option>
+        </select>
+        <select id="fHasil" aria-label="Filter hasil penilaian"></select>
+        <select id="fKab" aria-label="Filter kabupaten/kota"></select>
+        <select id="fSync" aria-label="Filter status sinkron">
+          <option value="">Semua status</option>
+          <option value="synced">Tersinkron</option>
+          <option value="pending">Menunggu sinkron</option>
+        </select>
       </div>
-      <p class="sync-summary" id="syncSummary">Sinkron otomatis aktif ke Google Sheets “Rekap Pendataan PSAT — Maluku Utara” (tab Data PSAT). Belum ada data sesi ini.</p>
-      <div class="actions no-print" style="margin:0 0 16px">
-        <button class="btn btn-primary" id="btnCsv" type="button">⬇ Unduh CSV (Cadangan)</button>
-        <button class="btn btn-ghost" id="btnSyncRetry" type="button">↻ Kirim Ulang yang Menunggu</button>
-        <button class="btn btn-ghost" id="btnWa" type="button">💬 Salin Rekap WhatsApp</button>
-        <button class="btn btn-ghost" onclick="window.print()" type="button">🖨 Cetak</button>
+
+      <div class="toolbar-meta no-print">
+        <span id="filterSummary">Menampilkan 0 dari 0 entri</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input type="date" id="fTanggal" aria-label="Filter tanggal" style="min-height:34px;padding:4px 9px;font-size:12.5px;width:auto">
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="btnClearFilter">Reset Filter</button>
+        </div>
       </div>
-      <div id="tableWrap" style="overflow-x:auto"></div>
-      <div id="listWrap" style="margin-top:16px"></div>
+
+      <div class="data-kpis" id="dataKpis">
+        <div class="dkpi"><small>Entri Ditampilkan</small><strong id="dCount">0</strong></div>
+        <div class="dkpi"><small>Total Volume</small><strong id="dVolume">0 kg</strong></div>
+        <div class="dkpi"><small>Sampel Lab</small><strong id="dSampel">0</strong></div>
+        <div class="dkpi"><small>Perlu Tindak Lanjut</small><strong id="dTl">0</strong></div>
+      </div>
+
+      <div class="sync-summary no-print">
+        <span id="syncSummary">Sinkron otomatis aktif ke Google Sheets “Rekap Pendataan PSAT — Maluku Utara” (tab Data PSAT).</span>
+        <span id="lastSyncText" style="font-size:12px"></span>
+      </div>
+
+      <div class="action-bar no-print">
+        <button class="btn btn-primary" id="btnCsv" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="btnCsvText">Unduh CSV</span>
+        </button>
+        <button class="btn btn-ghost" id="btnSyncRetry" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span id="btnSyncRetryText">Kirim Ulang</span>
+        </button>
+        <button class="btn btn-ghost" id="btnWa" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Rekap WA</span>
+        </button>
+        <button class="btn btn-ghost hidden" id="btnShare" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Bagikan</span>
+        </button>
+        <button class="btn btn-ghost" id="btnPrint" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Cetak</span>
+        </button>
+      </div>
+
+      <div id="emptyData"></div>
+      <div id="tableWrap"></div>
+      <div id="listWrap"></div>
+
+      <details class="manage no-print">
+        <summary>
+          <span>Kelola Data Lokal &amp; Cadangan JSON</span>
+          <span style="font-size:12px">Buka / Tutup</span>
+        </summary>
+        <div class="manage-body">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson">Cadangkan JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnImportJson">Pulihkan JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnClearSynced">Hapus yang Tersinkron</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnClearAll">Hapus Semua Lokal</button>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- PANDUAN -->
-  <section id="view-panduan" class="hidden">
+  <!-- VIEW: PANDUAN -->
+  <section id="view-panduan" class="hidden" role="tabpanel" aria-labelledby="tab-panduan">
     <div class="grid">
       <div class="card">
-        <h2>Checklist Pemeriksaan PSAT</h2><p class="sub">Dipakai saat memeriksa di pasar, ritel, distributor, dan rumah kemas.</p>
-        <ul class="check" style="margin-top:12px">
-          <li><b>1</b><div><strong>Kesegaran &amp; kondisi fisik</strong> — warna, tekstur, bau; tidak busuk, berlendir, atau rusak mekanis berlebihan.</div></li>
-          <li><b>2</b><div><strong>Kebersihan &amp; penyimpanan</strong> — terpisah dari bahan berbahaya, tidak di lantai langsung, wadah bersih, suhu sesuai.</div></li>
-          <li><b>3</b><div><strong>Kemasan &amp; label</strong> — nama produk, asal, berat bersih, nama pelaku usaha, dan nomor izin bila wajib.</div></li>
-          <li><b>4</b><div><strong>Izin edar</strong> — cek Prima 3 / Prima 2, SPPB-PSAT, HC, atau PDUK; catat nomor dan masa berlaku.</div></li>
-          <li><b>5</b><div><strong>Ketertelusuran</strong> — asal daerah, pemasok, dan tanggal masuk barang bisa ditunjukkan pelaku usaha.</div></li>
-          <li><b>6</b><div><strong>Pengambilan sampel</strong> — ambil sampel bila ada dugaan cemaran, keluhan, atau sesuai rencana sampling; beri label &amp; berita acara.</div></li>
-        </ul>
+        <div class="card-head">
+          <div>
+            <h2>Checklist Pemeriksaan PSAT</h2>
+            <p class="sub">Centang setiap poin saat memeriksa di pasar, ritel, distributor, atau rumah kemas.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetCheck">Reset</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="checkProgressText">0 dari 6 poin selesai</span>
+            <strong id="checkProgressPct" class="tnum">0%</strong>
+          </div>
+          <div class="progress-bar"><i id="checkProgressBar" style="width:0%"></i></div>
+        </div>
+
+        <ul class="check-list" id="checklist"></ul>
       </div>
-      <div class="card">
-        <h2>Alur Singkat</h2><p class="sub">Pra-pasar dan post-market.</p>
-        <ul class="check" style="margin-top:12px">
-          <li><b>A</b><div><strong>Pra-pasar</strong> — di tingkat petani, rumah kemas, dan distributor sebelum produk beredar: fokus sertifikasi, pengemasan, dan mutu awal.</div></li>
-          <li><b>B</b><div><strong>Post-market</strong> — di pasar tradisional, pasar modern, dan ritel saat produk beredar: fokus kondisi jual, label, izin edar, dan sampling lab.</div></li>
-          <li><b>C</b><div><strong>Tindak lanjut</strong> — hasil “Tidak Memenuhi Syarat / Perlu Tindak Lanjut” wajib punya rekomendasi dan jadwal pemantauan ulang.</div></li>
-        </ul>
-        <h3>Tips memilih PSAT aman (untuk edukasi warga)</h3>
-        <p style="font-size:14.5px">Pilih sayur dan buah yang segar, tidak layu atau berbau menyimpang; hindari produk dengan warna mencolok tidak wajar; cuci bersih dengan air mengalir sebelum diolah; dan utamakan produk berlabel / bersertifikat Prima bila tersedia.</p>
-        <div style="background:var(--amber-bg);border-radius:12px;padding:12px 14px;font-size:14px"><strong>Catatan hasil lab:</strong> hasil uji per sampel dicatat terpisah setelah keluar dari laboratorium — jangan mengisi hasil lab di formulir ini sebelum hasil resmi diterbitkan.</div>
+
+      <div class="side-stack">
+        <div class="card">
+          <h2>Alur Singkat Pengawasan</h2>
+          <p class="sub">Pra-pasar dan post-market.</p>
+          <ul class="step-list">
+            <li><span class="step-badge">A</span><div><strong>Pra-pasar</strong> — di tingkat petani, rumah kemas, dan distributor sebelum produk beredar: fokus sertifikasi, pengemasan, dan mutu awal.</div></li>
+            <li><span class="step-badge">B</span><div><strong>Post-market</strong> — di pasar tradisional, pasar modern, dan ritel saat produk beredar: fokus kondisi jual, label, izin edar, dan sampling lab.</div></li>
+            <li><span class="step-badge">C</span><div><strong>Tindak lanjut</strong> — hasil “Tidak Memenuhi Syarat” atau “Perlu Tindak Lanjut” wajib dilengkapi temuan, rekomendasi, dan jadwal pemantauan ulang.</div></li>
+          </ul>
+          <div class="callout">
+            <strong>Catatan hasil lab:</strong> hasil uji per sampel dicatat terpisah setelah keluar dari laboratorium — jangan mengisi hasil lab di formulir ini sebelum hasil resmi diterbitkan.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Referensi Cepat Izin &amp; Kriteria</h2>
+          <p class="sub">Panduan ringkas agar penilaian seragam antar petugas.</p>
+          <div class="ref-grid">
+            <div class="ref-box"><strong>Prima 3</strong>Jaminan aman dikonsumsi (batas residu pestisida sesuai ketentuan).</div>
+            <div class="ref-box"><strong>Prima 2</strong>Aman dikonsumsi dan bermutu baik sesuai kelas mutu.</div>
+            <div class="ref-box"><strong>SPPB-PSAT</strong>Sertifikat Penerapan Penanganan yang Baik PSAT (tingkat rumah kemas/pelaku).</div>
+            <div class="ref-box"><strong>Health Certificate (HC)</strong>Sertifikat kesehatan untuk produk ekspor / persyaratan khusus.</div>
+            <div class="ref-box"><strong>PSAT-PDUK / PDUK-PD</strong>Registrasi / izin edar produk segar asal tumbuhan usaha kecil dalam negeri.</div>
+            <div class="ref-box"><strong>Memenuhi Bersyarat</strong>Aman &amp; layak jual, namun ada perbaikan minor (mis. label/penataan).</div>
+          </div>
+          <h3 style="margin-top:18px">Tips memilih PSAT aman (edukasi warga)</h3>
+          <p style="font-size:13.5px;margin:0">Pilih sayur dan buah yang segar, tidak layu atau berbau menyimpang; hindari produk dengan warna mencolok tidak wajar; cuci bersih dengan air mengalir sebelum diolah; dan utamakan produk berlabel atau bersertifikat Prima bila tersedia.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <p class="foot">Aplikasi Pendataan PSAT • Seksi Manajemen Mutu — OKKPD<br>UPTD Balai Pengawasan Mutu dan Keamanan Pangan, Dinas Pangan Provinsi Maluku Utara<br>Formulir ini membantu pencatatan lapangan; dokumen resmi tetap mengikuti format berita acara &amp; laporan yang berlaku.</p>
+  <footer class="foot">
+    Aplikasi Pendataan PSAT • Seksi Manajemen Mutu — OKKPD<br>
+    UPTD Balai Pengawasan Mutu dan Keamanan Pangan, Dinas Pangan Provinsi Maluku Utara<br>
+    Formulir ini membantu pencatatan lapangan; dokumen resmi tetap mengikuti format berita acara &amp; laporan yang berlaku.
+  </footer>
+</main>
+
+<!-- Custom Confirm Modal -->
+<div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal">
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="modalCancel">Batal</button>
+      <button type="button" class="btn btn-danger btn-sm" id="modalConfirm">Ya, lanjutkan</button>
+    </div>
+  </div>
 </div>
-<div class="toast" id="toast"></div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button type="button" class="toast-action hidden" id="toastAction"></button>
+</div>
 
 <script>
-var SYNC_URL="https://script.google.com/macros/s/AKfycbwgSCzlktHfMp2MmvbzSqEN-wOZo0c3RaMqaPGZ6VUuIMMorQOWEGM_gYQXDkhVXMLsew/exec";
-var SYNC_SHEET_NAME="Rekap Pendataan PSAT — Maluku Utara";
-var entries=[]; var jenisVal="Pra-pasar";
-function $(id){return document.getElementById(id)}
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function fmtRp(n){if(!n&&n!==0)return"—";return"Rp "+Number(n).toLocaleString("id-ID")}
-function badge(h){if(h==="Memenuhi Syarat")return'<span class="badge b-ok">Memenuhi Syarat</span>';if(h==="Tidak Memenuhi Syarat")return'<span class="badge b-bad">Tidak Memenuhi</span>';if(h==="Perlu Tindak Lanjut")return'<span class="badge b-warn">Tindak Lanjut</span>';return'<span class="badge b-blue">'+esc(h)+'</span>'}
-function syncBadge(e){if(e.syncStatus==="synced")return'<span class="badge b-ok">✓ Tersinkron</span>';if(e.syncStatus==="syncing")return'<span class="badge b-blue">↻ Menyinkronkan…</span>';return'<span class="badge b-warn">⏳ Menunggu sinkron</span>'}
-var toastTimer=null;
-function toast(msg,ms){var t=$("toast");t.textContent=msg;t.style.display="block";if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none"},ms||3200)}
-function syncPayload(e){return{tanggal:e.tanggal,jenis:e.jenis,petugas:e.petugas,kab:e.kab,jenisLokasi:e.jenisLokasi,lokasi:e.lokasi,alamat:e.alamat,komoditas:e.komoditas,asal:e.asal,volume:e.volume,harga:e.harga,kondisi:e.kondisi,label:e.label,izin:e.izin,noIzin:e.noIzin,sampel:e.sampel,uji:e.uji,hasil:e.hasil,temuan:e.temuan,tindak:e.tindak}}
-function updateSyncUI(){
-  var synced=entries.filter(function(e){return e.syncStatus==="synced"}).length;
-  var pending=entries.filter(function(e){return e.syncStatus!=="synced"}).length;
-  var line=$("syncLine"); if(line){line.textContent=entries.length?("Sesi ini: "+synced+" tersinkron ke Sheets, "+pending+" menunggu sinkron."):"Belum ada data sesi ini. Pastikan koneksi internet aktif saat menyimpan."}
-  var sum=$("syncSummary"); if(sum){sum.textContent=entries.length?("Sinkron otomatis ke Google Sheets “"+SYNC_SHEET_NAME+"” (tab Data PSAT): "+synced+" tersinkron, "+pending+" menunggu sinkron. CSV di bawah tetap bisa diunduh sebagai cadangan."):"Sinkron otomatis aktif ke Google Sheets “"+SYNC_SHEET_NAME+"” (tab Data PSAT). Belum ada data sesi ini."}
-}
-function syncEntry(e,opts){
-  opts=opts||{};
-  if(e.syncStatus==="synced"||e.syncStatus==="syncing")return Promise.resolve(e.syncStatus==="synced");
-  e.syncStatus="syncing"; render();
-  // Apps Script /exec selalu redirect; fetch no-cors + text/plain menghindari preflight CORS.
-  // Respons bersifat opaque, jadi keberhasilan dinilai dari fetch yang tidak gagal (jaringan).
-  return fetch(SYNC_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(syncPayload(e))})
-    .then(function(){e.syncStatus="synced";render();if(!opts.silent)toast("✓ Tersinkron ke Sheets: "+e.komoditas+" di "+e.lokasi,3600);return true})
-    .catch(function(){e.syncStatus="pending";render();if(!opts.silent)toast("⏳ Menunggu sinkron — tersimpan di sesi ini, periksa koneksi lalu kirim ulang dari Data & Rekap.",4200);return false});
-}
-function retryEntry(id){var e=entries.find(function(x){return x.id===id});if(!e)return;if(e.syncStatus==="synced"){toast("Entri ini sudah tersinkron.");return}e.syncStatus="pending";syncEntry(e)}
-function retryPending(){
-  var pending=entries.filter(function(e){return e.syncStatus!=="synced"&&e.syncStatus!=="syncing"});
-  if(!entries.length){toast("Belum ada data untuk disinkronkan.");return}
-  if(!pending.length){toast("Semua entri sesi ini sudah tersinkron ✓");return}
-  toast("Mengirim ulang "+pending.length+" entri yang menunggu…");
-  var chain=Promise.resolve(); var okCount=0;
-  pending.forEach(function(e){chain=chain.then(function(){return syncEntry(e,{silent:true}).then(function(ok){if(ok)okCount++})})});
-  chain.then(function(){render();toast(okCount===pending.length?("✓ Semua entri menunggu berhasil tersinkron ("+okCount+")."):("Tersinkron "+okCount+" dari "+pending.length+" entri — sisanya masih menunggu, cek koneksi."),4200)});
-}
-// tabs
-document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){
-  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
-  ["input","data","panduan"].forEach(function(v){$("view-"+v).classList.toggle("hidden",v!==b.dataset.tab)});window.scrollTo({top:0,behavior:"smooth"});
-})});
-// seg jenis
-document.querySelectorAll("#segJenis button").forEach(function(b){b.addEventListener("click",function(){
-  document.querySelectorAll("#segJenis button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");jenisVal=b.dataset.v;
-})});
-function render(){
-  updateSyncUI();
-  $("sTotal").textContent=entries.length;
-  var ok=entries.filter(function(e){return e.hasil==="Memenuhi Syarat"}).length;
-  $("sOk").textContent=ok; $("sOkPct").textContent=entries.length?Math.round(ok/entries.length*100)+"% dari total dinilai":"— dari total dinilai";
-  $("sSampel").textContent=entries.filter(function(e){return e.sampel==="Ya"}).length;
-  $("sTl").textContent=entries.filter(function(e){return e.hasil==="Perlu Tindak Lanjut"||e.hasil==="Tidak Memenuhi Syarat"}).length;
-  // recent
-  var rec=$("recent");
-  if(!entries.length){rec.innerHTML='<div class="empty">Belum ada data sesi ini.<br>Mulai isi formulir di samping.</div>'}
-  else{rec.innerHTML=entries.slice(0,3).map(itemHtml).join("")}
-  // charts
-  renderBars("chartKab",countBy("kab")); renderBars("chartKom",countBy("komoditas"));
-  renderData();
-}
-function countBy(k){var m={};entries.forEach(function(e){m[e[k]]=(m[e[k]]||0)+1});return Object.entries(m).sort(function(a,b){return b[1]-a[1]}).slice(0,6)}
-function renderBars(id,arr){var el=$(id);if(!arr.length){el.innerHTML='<p class="sub">Belum ada data.</p>';return}var max=arr[0][1];el.innerHTML=arr.map(function(p){return'<div class="bar-row"><span>'+esc(p[0])+'</span><span class="bar"><i style="width:'+Math.round(p[1]/max*100)+'%"></i></span><b>'+p[1]+'</b></div>'}).join("")}
-function itemHtml(e){
-  return '<article class="item"><div class="item-top"><div><h4>'+esc(e.komoditas)+' — '+esc(e.lokasi)+'</h4><div class="meta">'+esc(e.tanggal)+' • '+esc(e.kab)+' • '+esc(e.jenis)+' • Petugas: '+esc(e.petugas)+'</div></div>'+badge(e.hasil)+'</div>'
-  +'<div class="sync-meta">'+syncBadge(e)+'<span class="meta">ke Sheets “'+esc(SYNC_SHEET_NAME)+'” — Data PSAT</span></div>'
-  +'<div class="kv"><div><small>Jenis Lokasi</small><strong>'+esc(e.jenisLokasi)+'</strong></div><div><small>Harga / Stok</small><strong>'+fmtRp(e.harga)+' • '+(e.volume?e.volume+" kg":"—")+'</strong></div><div><small>Izin</small><strong>'+esc(e.izin)+(e.noIzin?" • "+esc(e.noIzin):"")+'</strong></div><div><small>Sampel Lab</small><strong>'+(e.sampel==="Ya"?("Ya — "+esc(e.uji)):"Tidak")+'</strong></div></div>'
-  +(e.temuan?'<p style="font-size:14px;margin:10px 0 0"><strong>Temuan:</strong> '+esc(e.temuan)+'</p>':"")
-  +(e.tindak?'<p style="font-size:14px;margin:4px 0 0"><strong>Tindak lanjut:</strong> '+esc(e.tindak)+'</p>':"")
-  +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(e.syncStatus!=="synced"?'<button class="btn btn-ghost btn-sm" onclick="retryEntry('+e.id+')">↻ Kirim Ulang Sinkron</button>':"")+'<button class="btn btn-ghost btn-sm" onclick="delEntry('+e.id+')">Hapus entri</button></div></article>';
-}
-function delEntry(id){entries=entries.filter(function(e){return e.id!==id});render();toast("Entri dihapus dari sesi ini.")}
-function filtered(){
-  var q=$("q").value.toLowerCase(),fj=$("fJenis").value,fh=$("fHasil").value,fk=$("fKab").value;
-  return entries.filter(function(e){
-    if(fj&&e.jenis!==fj)return false; if(fh&&e.hasil!==fh)return false; if(fk&&e.kab!==fk)return false;
-    if(q&&!(e.lokasi+" "+e.komoditas+" "+e.petugas+" "+e.kab).toLowerCase().includes(q))return false; return true;
+(function(){
+  "use strict";
+
+  // === KONFIGURASI SINKRON & MASTER DATA (Satu Sumber Kebenaran) ===
+  var SYNC_URL = "https://script.google.com/macros/s/AKfycbwgSCzlktHfMp2MmvbzSqEN-wOZo0c3RaMqaPGZ6VUuIMMorQOWEGM_gYQXDkhVXMLsew/exec";
+  var SYNC_SHEET_NAME = "Rekap Pendataan PSAT — Maluku Utara";
+  var SYNC_TIMEOUT_MS = 15000;
+
+  var STORE_ENTRIES = "psat_malut_entries_v1";
+  var STORE_DRAFT = "psat_malut_draft_v1";
+  var STORE_PREFS = "psat_malut_prefs_v1";
+  var STORE_CHECK = "psat_malut_checklist_v1";
+
+  var PETUGAS_LIST = [
+    "Rudi Abbas","Rizal","Marlia","Rahayu","Achmad","Fitri","Rugaya","Erni",
+    "Fahria","Romi","Edi","Rizki","Lidya","Ibnu","Ikbal","Cido","Rofita",
+    "Irsyad","Petugas Kab/Kota","Lainnya"
+  ];
+  var KAB_LIST = [
+    "Kota Ternate","Kota Tidore Kepulauan","Halmahera Barat","Halmahera Tengah",
+    "Halmahera Timur","Halmahera Selatan","Halmahera Utara","Kepulauan Sula",
+    "Pulau Morotai","Pulau Taliabu"
+  ];
+  var JENIS_LOKASI_LIST = [
+    "Pasar Tradisional","Pasar Modern / Ritel","Distributor","Rumah Kemas",
+    "Pelaku Usaha / Petani","Gudang / Bulog","Gerakan Pangan Murah","Lainnya"
+  ];
+  var KOMODITAS_LIST = [
+    "Cabai Rawit Merah","Cabai Merah Besar","Cabai Merah Keriting",
+    "Bawang Merah","Bawang Putih","Tomat","Beras","Jagung","Kedelai",
+    "Kentang","Wortel","Sayuran Daun (bayam, kangkung, sawi)",
+    "Buah — Pisang","Buah — Mangga","Buah — Jeruk","Buah — Apel",
+    "Buah — Pir","Buah — Semangka","Buah — Melon","Buah — Buah Naga",
+    "Buah — Nanas","Buah — Anggur Hitam","Buah — Anggur Merah",
+    "Buah Lainnya","Sayur Lainnya"
+  ];
+  var KONDISI_LIST = [
+    "Baik — segar","Sedang — sebagian layu","Buruk — busuk / rusak"
+  ];
+  var LABEL_LIST = [
+    "Sesuai","Tidak sesuai","Tidak berlabel","Tidak dikemas"
+  ];
+  var IZIN_LIST = [
+    "Belum ada","Prima 3","Prima 2","SPPB-PSAT","Health Certificate (HC)",
+    "PSAT-PDUK","PDUK-PD","Izin tidak berlaku / kedaluwarsa"
+  ];
+  var UJI_LIST = [
+    "—","Residu Pestisida","Formalin","Mikrobiologi (E. coli / Salmonella)",
+    "Logam Berat","Mutu Beras (kadar air, butir patah, dll)","Paket lengkap"
+  ];
+  var HASIL_LIST = [
+    "Memenuhi Syarat","Memenuhi Syarat Bersyarat",
+    "Tidak Memenuhi Syarat","Perlu Tindak Lanjut"
+  ];
+  var CHECKLIST_ITEMS = [
+    {id:"c1", title:"Kesegaran & kondisi fisik", desc:"Warna, tekstur, dan bau normal; tidak busuk, berlendir, atau rusak mekanis berlebihan."},
+    {id:"c2", title:"Kebersihan & penyimpanan", desc:"Terpisah dari bahan berbahaya, tidak langsung di lantai, wadah bersih, dan suhu sesuai."},
+    {id:"c3", title:"Kemasan & label", desc:"Nama produk, asal daerah, berat bersih, nama pelaku usaha, dan nomor izin bila wajib."},
+    {id:"c4", title:"Izin edar & sertifikasi", desc:"Periksa Prima 3 / Prima 2, SPPB-PSAT, HC, atau PDUK; catat nomor dan masa berlaku."},
+    {id:"c5", title:"Ketertelusuran", desc:"Asal daerah, pemasok, dan tanggal masuk barang dapat ditunjukkan pelaku usaha."},
+    {id:"c6", title:"Pengambilan sampel", desc:"Ambil sampel bila ada dugaan cemaran, keluhan, atau rencana sampling; beri label & berita acara."}
+  ];
+
+  // === STATE ===
+  var entries = [];
+  var prefs = {theme:"auto", keepLocation:true, dataView:"auto", lastSyncAt:null};
+  var checkState = {};
+  var jenisVal = "Pra-pasar";
+  var editingId = null;
+  var preEditDraft = null;
+  var toastTimer = null;
+  var toastActionCb = null;
+  var modalConfirmCb = null;
+  var lastFocusedEl = null;
+  var draftTimer = null;
+  var autoRetryInFlight = false;
+
+  // === HELPERS ===
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function getLocalToday(){
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function genId(){
+    return "psat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  }
+  function fmtRp(n){
+    if(n === "" || n === null || n === undefined || isNaN(Number(n))) return "—";
+    return "Rp " + Number(n).toLocaleString("id-ID");
+  }
+  function fmtVol(v){
+    if(v === "" || v === null || v === undefined || isNaN(Number(v))) return "—";
+    return Number(v).toLocaleString("id-ID", {maximumFractionDigits:2}) + " kg";
+  }
+  function fmtTimeShort(iso){
+    if(!iso) return "";
+    try{
+      return new Date(iso).toLocaleString("id-ID", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"});
+    }catch(_){ return ""; }
+  }
+  function storageGet(key, fallback){
+    try{
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(_){ return fallback; }
+  }
+  function storageSet(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(_){}
+  }
+  function csvSafe(v){
+    var s = String(v == null ? "" : v);
+    if(/^[=+@\t\r]/.test(s) || /^-[A-Za-z]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function populateSelect(id, items, placeholder){
+    var el = $(id);
+    if(!el) return;
+    var html = placeholder ? '<option value="">' + esc(placeholder) + '</option>' : "";
+    html += items.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join("");
+    el.innerHTML = html;
+  }
+  function badge(h){
+    if(h === "Memenuhi Syarat") return '<span class="badge b-ok">Memenuhi Syarat</span>';
+    if(h === "Tidak Memenuhi Syarat") return '<span class="badge b-bad">Tidak Memenuhi</span>';
+    if(h === "Perlu Tindak Lanjut") return '<span class="badge b-warn">Tindak Lanjut</span>';
+    if(h === "Memenuhi Syarat Bersyarat") return '<span class="badge b-blue">Bersyarat</span>';
+    return '<span class="badge b-blue">' + esc(h || "—") + '</span>';
+  }
+  function syncBadge(e){
+    if(e.syncStatus === "synced"){
+      var extra = e.editedAfterSync ? ' <span class="badge b-teal" title="Diubah di perangkat setelah tersinkron">Diubah lokal</span>' : "";
+      return '<span class="badge b-ok">✓ Tersinkron</span>' + extra;
+    }
+    if(e.syncStatus === "syncing") return '<span class="badge b-blue">↻ Menyinkronkan…</span>';
+    return '<span class="badge b-warn">⏳ Menunggu sinkron</span>';
+  }
+  function getEffectiveDataView(){
+    if(prefs.dataView === "table" || prefs.dataView === "cards") return prefs.dataView;
+    return window.innerWidth >= 780 ? "table" : "cards";
+  }
+
+  // === TOAST ===
+  function showToast(msg, opts){
+    opts = opts || {};
+    var t = $("toast");
+    var act = $("toastAction");
+    $("toastText").textContent = msg;
+    t.className = "toast" + (opts.tone === "ok" ? " is-ok" : opts.tone === "warn" ? " is-warn" : opts.tone === "err" ? " is-err" : "");
+    toastActionCb = opts.onAction || null;
+    if(opts.actionLabel && toastActionCb){
+      act.textContent = opts.actionLabel;
+      act.classList.remove("hidden");
+    }else{
+      act.classList.add("hidden");
+    }
+    t.classList.remove("hidden");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.add("hidden"); toastActionCb = null; }, opts.ms || 3600);
+  }
+  $("toastAction").addEventListener("click", function(){
+    if(toastActionCb) toastActionCb();
+    $("toast").classList.add("hidden");
+    toastActionCb = null;
   });
-}
-function renderData(){
-  var rows=filtered(); var tw=$("tableWrap"),lw=$("listWrap");
-  if(!entries.length){tw.innerHTML="";lw.innerHTML='<div class="empty">Belum ada data. Tambahkan lewat tab Input Data.</div>';return}
-  if(!rows.length){tw.innerHTML="";lw.innerHTML='<div class="empty">Tidak ada data yang cocok dengan filter.</div>';return}
-  tw.innerHTML='<table><thead><tr><th>Tanggal</th><th>Lokasi</th><th>Komoditas</th><th>Harga</th><th>Izin</th><th>Sampel</th><th>Hasil</th><th>Sinkron</th></tr></thead><tbody>'
-    +rows.map(function(e){return'<tr><td>'+esc(e.tanggal)+'<br><span style="color:var(--muted)">'+esc(e.jenis)+'</span></td><td><strong>'+esc(e.lokasi)+'</strong><br>'+esc(e.kab)+'</td><td>'+esc(e.komoditas)+'</td><td>'+fmtRp(e.harga)+'</td><td>'+esc(e.izin)+'</td><td>'+esc(e.sampel)+'</td><td>'+badge(e.hasil)+'</td><td>'+syncBadge(e)+'</td></tr>'}).join("")+'</tbody></table>';
-  lw.innerHTML=rows.map(itemHtml).join("");
-}
-["q","fJenis","fHasil","fKab"].forEach(function(id){$(id).addEventListener("input",renderData);$(id).addEventListener("change",renderData)});
-$("form").addEventListener("submit",function(ev){
-  ev.preventDefault();
-  var e={id:Date.now(),syncStatus:"pending",jenis:jenisVal,tanggal:$("tanggal").value,petugas:$("petugas").value,kab:$("kab").value,jenisLokasi:$("jenisLokasi").value,lokasi:$("lokasi").value.trim(),alamat:$("alamat").value.trim(),komoditas:$("komoditas").value,asal:$("asal").value.trim(),volume:$("volume").value,harga:$("harga").value,kondisi:$("kondisi").value,label:$("label").value,izin:$("izin").value,noIzin:$("noIzin").value.trim(),sampel:$("sampel").value,uji:$("uji").value,hasil:$("hasil").value,temuan:$("temuan").value.trim(),tindak:$("tindak").value.trim()};
-  if(!e.lokasi||!e.hasil){toast("Lengkapi lokasi dan hasil penilaian dulu ya.");return}
-  entries.unshift(e); render(); toast("⏳ Tersimpan — menyinkronkan ke Sheets: "+e.komoditas+" di "+e.lokasi+" …",3600);
-  $("lokasi").value="";$("temuan").value="";$("tindak").value="";$("noIzin").value="";window.scrollTo({top:0,behavior:"smooth"});
-  syncEntry(e);
-});
-$("btnSyncRetry").addEventListener("click",retryPending);
-$("btnCsv").addEventListener("click",function(){
-  if(!entries.length){toast("Belum ada data untuk diunduh.");return}
-  var head=["Tanggal","Jenis Pengawasan","Petugas","Kabupaten/Kota","Jenis Lokasi","Nama Lokasi","Alamat","Komoditas","Asal","Volume (kg)","Harga (Rp/kg)","Kondisi","Kemasan/Label","Izin/Sertifikat","No Izin","Ambil Sampel","Parameter Uji","Hasil","Temuan","Tindak Lanjut"];
-  function q(v){return'"'+String(v||"").replace(/"/g,'""')+'"'}
-  var csv=[head.map(q).join(",")].concat(entries.map(function(e){return[e.tanggal,e.jenis,e.petugas,e.kab,e.jenisLokasi,e.lokasi,e.alamat,e.komoditas,e.asal,e.volume,e.harga,e.kondisi,e.label,e.izin,e.noIzin,e.sampel,e.uji,e.hasil,e.temuan,e.tindak].map(q).join(",")})).join("\n");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="pendataan-psat-"+($("tanggal").value||"rekap")+".csv";a.click();URL.revokeObjectURL(a.href);toast("CSV cadangan diunduh — data utama sudah tersinkron otomatis ke Sheets bila statusnya Tersinkron.");
-});
-$("btnWa").addEventListener("click",function(){
-  if(!entries.length){toast("Belum ada data untuk direkap.");return}
-  var ok=entries.filter(function(e){return e.hasil==="Memenuhi Syarat"}).length;
-  var txt="*REKAP PENGAWASAN PSAT — Maluku Utara*\nTotal pendataan: "+entries.length+"\nMemenuhi syarat: "+ok+"\nSampel diambil: "+entries.filter(function(e){return e.sampel==="Ya"}).length+"\nPerlu tindak lanjut / tidak memenuhi: "+entries.filter(function(e){return e.hasil==="Perlu Tindak Lanjut"||e.hasil==="Tidak Memenuhi Syarat"}).length+"\n\n"+entries.slice(0,10).map(function(e,i){return(i+1)+". "+e.komoditas+" — "+e.lokasi+" ("+e.kab+") — "+e.hasil}).join("\n");
-  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast("Rekap disalin — tempel ke WhatsApp / laporan.")})}else{toast("Clipboard tidak tersedia di browser ini.")}
-});
-render();
+
+  // === MODAL ===
+  function openConfirm(title, desc, confirmLabel, isDanger, onConfirm){
+    lastFocusedEl = document.activeElement;
+    $("modalTitle").textContent = title;
+    $("modalDesc").textContent = desc;
+    var btn = $("modalConfirm");
+    btn.textContent = confirmLabel || "Ya, lanjutkan";
+    btn.className = "btn btn-sm " + (isDanger ? "btn-danger" : "btn-primary");
+    modalConfirmCb = onConfirm;
+    $("modalBackdrop").classList.remove("hidden");
+    $("modalCancel").focus();
+  }
+  function closeConfirm(){
+    $("modalBackdrop").classList.add("hidden");
+    modalConfirmCb = null;
+    if(lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+  }
+  $("modalCancel").addEventListener("click", closeConfirm);
+  $("modalConfirm").addEventListener("click", function(){
+    var cb = modalConfirmCb;
+    closeConfirm();
+    if(cb) cb();
+  });
+  $("modalBackdrop").addEventListener("click", function(ev){
+    if(ev.target === $("modalBackdrop")) closeConfirm();
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape" && !$("modalBackdrop").classList.contains("hidden")) closeConfirm();
+  });
+
+  // === THEME ===
+  function applyTheme(){
+    var mode = prefs.theme || "auto";
+    document.documentElement.setAttribute("data-theme", mode);
+    var icon = $("themeIcon");
+    var btn = $("btnTheme");
+    if(mode === "light"){
+      btn.title = "Tema: Terang (klik untuk Gelap)";
+      icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    }else if(mode === "dark"){
+      btn.title = "Tema: Gelap (klik untuk Otomatis)";
+      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }else{
+      btn.title = "Tema: Otomatis (klik untuk Terang)";
+      icon.innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>';
+    }
+  }
+  $("btnTheme").addEventListener("click", function(){
+    var order = ["auto","light","dark"];
+    var idx = order.indexOf(prefs.theme || "auto");
+    prefs.theme = order[(idx + 1) % order.length];
+    storageSet(STORE_PREFS, prefs);
+    applyTheme();
+    showToast("Tema diubah ke: " + (prefs.theme === "light" ? "Terang" : prefs.theme === "dark" ? "Gelap" : "Otomatis"));
+  });
+
+  // === TABS ===
+  function switchTab(tabName){
+    document.querySelectorAll(".tab").forEach(function(b){
+      var active = b.dataset.tab === tabName;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    ["input","data","panduan"].forEach(function(v){
+      $("view-" + v).classList.toggle("hidden", v !== tabName);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click", function(){ switchTab(b.dataset.tab); });
+  });
+  $("btnJumpData").addEventListener("click", function(){ switchTab("data"); });
+
+  // === SEGMENTED JENIS ===
+  function setJenis(val){
+    jenisVal = val === "Post-market" ? "Post-market" : "Pra-pasar";
+    document.querySelectorAll("#segJenis button").forEach(function(b){
+      var on = b.dataset.v === jenisVal;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    scheduleDraftSave();
+  }
+  document.querySelectorAll("#segJenis button").forEach(function(b){
+    b.addEventListener("click", function(){ setJenis(b.dataset.v); });
+  });
+
+  // === SYNC PAYLOAD & ENGINE ===
+  // Skema 20 kolom dijaga identik dengan Google Apps Script penerima.
+  function syncPayload(e){
+    return {
+      tanggal:e.tanggal, jenis:e.jenis, petugas:e.petugas, kab:e.kab,
+      jenisLokasi:e.jenisLokasi, lokasi:e.lokasi, alamat:e.alamat,
+      komoditas:e.komoditas, asal:e.asal, volume:e.volume, harga:e.harga,
+      kondisi:e.kondisi, label:e.label, izin:e.izin, noIzin:e.noIzin,
+      sampel:e.sampel, uji:e.uji, hasil:e.hasil, temuan:e.temuan, tindak:e.tindak
+    };
+  }
+  function saveEntries(){
+    storageSet(STORE_ENTRIES, entries);
+  }
+  function isOnline(){
+    return typeof navigator === "undefined" || navigator.onLine !== false;
+  }
+  function countSync(){
+    var synced = 0, syncing = 0, pending = 0;
+    entries.forEach(function(e){
+      if(e.syncStatus === "synced") synced++;
+      else if(e.syncStatus === "syncing") syncing++;
+      else pending++;
+    });
+    return {synced:synced, syncing:syncing, pending:pending};
+  }
+  function updateNetworkUI(){
+    var c = countSync();
+    var pill = $("netPill");
+    var text = $("netPillText");
+    var box = $("syncBox");
+    var boxTitle = $("syncBoxTitle");
+    if(!isOnline()){
+      pill.className = "status-pill is-offline";
+      text.textContent = "Offline • Lokal";
+      box.classList.add("is-offline");
+      boxTitle.textContent = "Sedang offline — mode lokal aktif";
+    }else if(c.syncing > 0){
+      pill.className = "status-pill is-syncing";
+      text.textContent = "Menyinkronkan " + c.syncing + "…";
+      box.classList.remove("is-offline");
+      boxTitle.textContent = "Sedang menyinkronkan";
+    }else if(c.pending > 0){
+      pill.className = "status-pill is-pending";
+      text.textContent = c.pending + " Menunggu";
+      box.classList.add("is-offline");
+      boxTitle.textContent = c.pending + " entri menunggu sinkron";
+    }else{
+      pill.className = "status-pill";
+      text.textContent = "Sinkron Aktif";
+      box.classList.remove("is-offline");
+      boxTitle.textContent = "Sinkron otomatis aktif";
+    }
+
+    var line = $("syncLine");
+    if(line){
+      if(!entries.length){
+        line.textContent = isOnline()
+          ? "Belum ada data tersimpan. Data dicadangkan otomatis di perangkat ini."
+          : "Tidak ada koneksi internet. Anda tetap bisa mengisi — data tersimpan lokal.";
+      }else{
+        line.textContent = "Di perangkat ini: " + c.synced + " tersinkron" + (c.syncing ? ", " + c.syncing + " proses" : "") + ", " + c.pending + " menunggu sinkron.";
+      }
+    }
+    var sum = $("syncSummary");
+    if(sum){
+      sum.textContent = entries.length
+        ? ('Google Sheets “' + SYNC_SHEET_NAME + '” (Data PSAT): ' + c.synced + " tersinkron, " + c.pending + " menunggu sinkron.")
+        : ('Sinkron otomatis aktif ke Google Sheets “' + SYNC_SHEET_NAME + '” (tab Data PSAT).');
+    }
+    var last = $("lastSyncText");
+    if(last){
+      last.textContent = prefs.lastSyncAt ? ("Sinkron terakhir: " + fmtTimeShort(prefs.lastSyncAt)) : "";
+    }
+    var retryBtn = $("btnSyncRetry");
+    var retryTxt = $("btnSyncRetryText");
+    if(retryTxt){
+      retryTxt.textContent = c.pending > 0 ? ("Kirim Ulang (" + c.pending + ")") : "Kirim Ulang";
+    }
+    if(retryBtn){
+      retryBtn.disabled = c.syncing > 0 || !entries.length;
+    }
+    var tabBadge = $("tabDataBadge");
+    if(tabBadge){
+      tabBadge.textContent = entries.length;
+      tabBadge.classList.toggle("has-pending", c.pending > 0);
+    }
+  }
+
+  function syncEntry(e, opts){
+    opts = opts || {};
+    if(!e) return Promise.resolve(false);
+    if(e.syncStatus === "syncing") return Promise.resolve(false);
+    if(e.syncStatus === "synced" && !opts.force) return Promise.resolve(true);
+
+    if(!isOnline()){
+      e.syncStatus = "pending";
+      saveEntries(); render();
+      if(!opts.silent){
+        showToast("Tersimpan lokal — sedang offline. Akan dikirim saat online.", {tone:"warn", ms:4200});
+      }
+      return Promise.resolve(false);
+    }
+
+    e.syncStatus = "syncing";
+    saveEntries(); render();
+
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, SYNC_TIMEOUT_MS) : null;
+
+    // Apps Script /exec selalu redirect; fetch no-cors + text/plain menghindari preflight CORS.
+    var fetchOpts = {
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(syncPayload(e))
+    };
+    if(controller) fetchOpts.signal = controller.signal;
+
+    return fetch(SYNC_URL, fetchOpts)
+      .then(function(){
+        if(timer) clearTimeout(timer);
+        e.syncStatus = "synced";
+        e.editedAfterSync = false;
+        e.syncedAt = new Date().toISOString();
+        prefs.lastSyncAt = e.syncedAt;
+        storageSet(STORE_PREFS, prefs);
+        saveEntries(); render();
+        if(!opts.silent){
+          showToast("✓ Tersinkron ke Sheets: " + e.komoditas + " di " + e.lokasi, {tone:"ok", ms:3600});
+        }
+        return true;
+      })
+      .catch(function(){
+        if(timer) clearTimeout(timer);
+        e.syncStatus = "pending";
+        saveEntries(); render();
+        if(!opts.silent){
+          showToast("⏳ Menunggu sinkron — data aman di perangkat. Periksa sinyal lalu kirim ulang.", {
+            tone:"warn", ms:4600, actionLabel:"Coba Lagi",
+            onAction:function(){ syncEntry(e); }
+          });
+        }
+        return false;
+      });
+  }
+
+  function retryPending(opts){
+    opts = opts || {};
+    var pending = entries.filter(function(e){ return e.syncStatus !== "synced" && e.syncStatus !== "syncing"; });
+    if(!entries.length){
+      if(!opts.silent) showToast("Belum ada data untuk disinkronkan.");
+      return Promise.resolve();
+    }
+    if(!pending.length){
+      if(!opts.silent) showToast("Semua entri sudah tersinkron ✓", {tone:"ok"});
+      return Promise.resolve();
+    }
+    if(!isOnline()){
+      if(!opts.silent) showToast("Masih offline — coba lagi saat sinyal tersedia.", {tone:"warn"});
+      return Promise.resolve();
+    }
+    if(autoRetryInFlight) return Promise.resolve();
+    autoRetryInFlight = true;
+    if(!opts.silent) showToast("Mengirim ulang " + pending.length + " entri yang menunggu…", {ms:2600});
+    var chain = Promise.resolve();
+    var okCount = 0;
+    pending.forEach(function(e){
+      chain = chain.then(function(){
+        return syncEntry(e, {silent:true}).then(function(ok){ if(ok) okCount++; });
+      });
+    });
+    return chain.then(function(){
+      autoRetryInFlight = false;
+      render();
+      if(okCount === pending.length){
+        showToast("✓ Semua entri menunggu berhasil tersinkron (" + okCount + ").", {tone:"ok", ms:4000});
+      }else{
+        showToast("Tersinkron " + okCount + " dari " + pending.length + " entri — sisanya masih menunggu.", {tone:"warn", ms:4400});
+      }
+    });
+  }
+
+  window.addEventListener("online", function(){
+    updateNetworkUI();
+    var pendingCount = countSync().pending;
+    if(pendingCount > 0){
+      showToast("Koneksi kembali online — menyinkronkan " + pendingCount + " entri…", {tone:"ok", ms:3200});
+      setTimeout(function(){ retryPending({silent:true}); }, 700);
+    }else{
+      showToast("Koneksi kembali online.", {tone:"ok", ms:2200});
+    }
+  });
+  window.addEventListener("offline", function(){
+    updateNetworkUI();
+    showToast("Koneksi terputus — data baru tetap tersimpan di perangkat.", {tone:"warn", ms:4000});
+  });
+  window.addEventListener("beforeunload", function(ev){
+    if(countSync().syncing > 0){
+      ev.preventDefault();
+      ev.returnValue = "";
+    }
+  });
+
+  // === CONDITIONAL FORM UX ===
+  function updateConditionalFields(){
+    // Custom "Lainnya" inputs
+    $("petugasLain").classList.toggle("hidden", $("petugas").value !== "Lainnya");
+    $("jenisLokasiLain").classList.toggle("hidden", $("jenisLokasi").value !== "Lainnya");
+    var isKomLain = $("komoditas").value === "Buah Lainnya" || $("komoditas").value === "Sayur Lainnya";
+    $("komoditasLain").classList.toggle("hidden", !isKomLain);
+
+    // Sample & Uji
+    var ambil = $("sampel").value === "Ya";
+    $("uji").disabled = !ambil;
+    $("ujiReq").classList.toggle("hidden", !ambil);
+    $("fieldUji").classList.toggle("is-dimmed", !ambil);
+    if(!ambil){
+      $("uji").value = "—";
+    }else if($("uji").value === "—"){
+      $("fieldUji").classList.add("needs-attention");
+    }
+    if(!ambil || $("uji").value !== "—"){
+      $("fieldUji").classList.remove("needs-attention");
+    }
+
+    // Izin & No Izin
+    var belumIzin = $("izin").value === "Belum ada";
+    $("fieldNoIzin").classList.toggle("is-dimmed", belumIzin);
+    $("noIzinHint").textContent = belumIzin ? "tidak wajib" : "isi bila tertera";
+
+    // Hasil -> highlight temuan & tindak lanjut
+    var h = $("hasil").value;
+    var perlu = h === "Tidak Memenuhi Syarat" || h === "Perlu Tindak Lanjut";
+    $("fieldTemuan").classList.toggle("needs-attention", perlu && !$("temuan").value.trim());
+    $("fieldTindak").classList.toggle("needs-attention", perlu && !$("tindak").value.trim());
+    $("temuanHint").textContent = perlu ? "disarankan diisi" : "opsional";
+    $("tindakHint").textContent = perlu ? "wajib direkomendasikan" : "opsional";
+
+    // Live stock value estimate
+    var vol = parseFloat($("volume").value);
+    var hrg = parseFloat($("harga").value);
+    if(!isNaN(vol) && vol > 0 && !isNaN(hrg) && hrg > 0){
+      var totalVal = Math.round(vol * hrg);
+      $("nilaiStokHint").textContent = "Estimasi nilai stok: " + fmtRp(totalVal) + " (" + fmtVol(vol) + " × " + fmtRp(hrg) + ")";
+      $("nilaiStokWrap").classList.remove("hidden");
+    }else{
+      $("nilaiStokWrap").classList.add("hidden");
+    }
+  }
+
+  function resolvePetugas(){
+    var v = $("petugas").value;
+    var lain = $("petugasLain").value.trim();
+    return v === "Lainnya" && lain ? lain : v;
+  }
+  function resolveJenisLokasi(){
+    var v = $("jenisLokasi").value;
+    var lain = $("jenisLokasiLain").value.trim();
+    return v === "Lainnya" && lain ? ("Lainnya — " + lain) : v;
+  }
+  function resolveKomoditas(){
+    var v = $("komoditas").value;
+    var lain = $("komoditasLain").value.trim();
+    if(v === "Buah Lainnya" && lain) return "Buah — " + lain;
+    if(v === "Sayur Lainnya" && lain) return "Sayur — " + lain;
+    return v;
+  }
+
+  function applySelectOrOther(selectId, otherId, list, rawVal, prefixStrip){
+    if(!rawVal){ $(selectId).value = ""; $(otherId).value = ""; return; }
+    if(list.indexOf(rawVal) !== -1){
+      $(selectId).value = rawVal;
+      $(otherId).value = "";
+      return;
+    }
+    if(selectId === "komoditas"){
+      if(rawVal.indexOf("Buah — ") === 0){
+        $(selectId).value = "Buah Lainnya";
+        $(otherId).value = rawVal.slice(7);
+        return;
+      }
+      if(rawVal.indexOf("Sayur — ") === 0){
+        $(selectId).value = "Sayur Lainnya";
+        $(otherId).value = rawVal.slice(8);
+        return;
+      }
+    }
+    $(selectId).value = "Lainnya";
+    $(otherId).value = (prefixStrip && rawVal.indexOf(prefixStrip) === 0) ? rawVal.slice(prefixStrip.length) : rawVal;
+  }
+
+  function getFormRawState(){
+    return {
+      jenis:jenisVal, tanggal:$("tanggal").value, petugas:$("petugas").value,
+      petugasLain:$("petugasLain").value, kab:$("kab").value,
+      jenisLokasi:$("jenisLokasi").value, jenisLokasiLain:$("jenisLokasiLain").value,
+      lokasi:$("lokasi").value, alamat:$("alamat").value,
+      komoditas:$("komoditas").value, komoditasLain:$("komoditasLain").value,
+      asal:$("asal").value, volume:$("volume").value, harga:$("harga").value,
+      kondisi:$("kondisi").value, label:$("label").value, izin:$("izin").value,
+      noIzin:$("noIzin").value, sampel:$("sampel").value, uji:$("uji").value,
+      hasil:$("hasil").value, temuan:$("temuan").value, tindak:$("tindak").value
+    };
+  }
+  function scheduleDraftSave(){
+    if(editingId) return;
+    if(draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(function(){ storageSet(STORE_DRAFT, getFormRawState()); }, 250);
+  }
+  function restoreDraft(){
+    var d = storageGet(STORE_DRAFT, null);
+    if(!d){ $("tanggal").value = getLocalToday(); return; }
+    setJenis(d.jenis || "Pra-pasar");
+    $("tanggal").value = d.tanggal || getLocalToday();
+    $("petugas").value = d.petugas || "";
+    $("petugasLain").value = d.petugasLain || "";
+    $("kab").value = d.kab || "";
+    $("jenisLokasi").value = d.jenisLokasi || "";
+    $("jenisLokasiLain").value = d.jenisLokasiLain || "";
+    $("lokasi").value = d.lokasi || "";
+    $("alamat").value = d.alamat || "";
+    $("komoditas").value = d.komoditas || "";
+    $("komoditasLain").value = d.komoditasLain || "";
+    $("asal").value = d.asal || "";
+    $("volume").value = d.volume || "";
+    $("harga").value = d.harga || "";
+    $("kondisi").value = d.kondisi || KONDISI_LIST[0];
+    $("label").value = d.label || LABEL_LIST[0];
+    $("izin").value = d.izin || IZIN_LIST[0];
+    $("noIzin").value = d.noIzin || "";
+    $("sampel").value = d.sampel || "Tidak";
+    $("uji").value = d.uji || "—";
+    $("hasil").value = d.hasil || "";
+    $("temuan").value = d.temuan || "";
+    $("tindak").value = d.tindak || "";
+  }
+
+  function resetCommodityFields(){
+    $("komoditas").value = "";
+    $("komoditasLain").value = "";
+    $("asal").value = "";
+    $("volume").value = "";
+    $("harga").value = "";
+    $("kondisi").value = KONDISI_LIST[0];
+    $("label").value = LABEL_LIST[0];
+    $("izin").value = IZIN_LIST[0];
+    $("noIzin").value = "";
+    $("sampel").value = "Tidak";
+    $("uji").value = "—";
+    $("hasil").value = "";
+    $("temuan").value = "";
+    $("tindak").value = "";
+  }
+  function resetAllForm(){
+    setJenis("Pra-pasar");
+    $("tanggal").value = getLocalToday();
+    $("petugas").value = "";
+    $("petugasLain").value = "";
+    $("kab").value = "";
+    $("jenisLokasi").value = "";
+    $("jenisLokasiLain").value = "";
+    $("lokasi").value = "";
+    $("alamat").value = "";
+    resetCommodityFields();
+    exitEditMode();
+    storageSet(STORE_DRAFT, null);
+    updateConditionalFields();
+  }
+  function exitEditMode(){
+    editingId = null;
+    preEditDraft = null;
+    $("editBanner").classList.add("hidden");
+    $("formTitle").textContent = "Formulir Pengawasan";
+    $("btnSaveText").textContent = "Simpan & Sinkronkan";
+    $("btnSaveLocalOnly").classList.remove("hidden");
+  }
+  function loadEntryIntoForm(e, isEdit){
+    switchTab("input");
+    if(draftTimer){ clearTimeout(draftTimer); draftTimer = null; }
+    if(isEdit){
+      if(!editingId) preEditDraft = getFormRawState();
+      editingId = e.id;
+    }else{
+      exitEditMode();
+    }
+    setJenis(e.jenis);
+    $("tanggal").value = e.tanggal || getLocalToday();
+    applySelectOrOther("petugas", "petugasLain", PETUGAS_LIST, e.petugas, "");
+    $("kab").value = e.kab || "";
+    applySelectOrOther("jenisLokasi", "jenisLokasiLain", JENIS_LOKASI_LIST, e.jenisLokasi, "Lainnya — ");
+    $("lokasi").value = e.lokasi || "";
+    $("alamat").value = e.alamat || "";
+    if(isEdit){
+      applySelectOrOther("komoditas", "komoditasLain", KOMODITAS_LIST, e.komoditas, "");
+      $("asal").value = e.asal || "";
+      $("volume").value = e.volume || "";
+      $("harga").value = e.harga || "";
+      $("kondisi").value = e.kondisi || KONDISI_LIST[0];
+      $("label").value = e.label || LABEL_LIST[0];
+      $("izin").value = e.izin || IZIN_LIST[0];
+      $("noIzin").value = e.noIzin || "";
+      $("sampel").value = e.sampel || "Tidak";
+      $("uji").value = e.uji || "—";
+      $("hasil").value = e.hasil || "";
+      $("temuan").value = e.temuan || "";
+      $("tindak").value = e.tindak || "";
+      $("formTitle").textContent = "Edit Entri Pengawasan";
+      $("btnSaveText").textContent = "Simpan Perubahan";
+      $("btnSaveLocalOnly").classList.add("hidden");
+      $("editBannerText").textContent = e.syncStatus === "synced"
+        ? "Entri ini sudah tersinkron ke Sheets. Perubahan disimpan di perangkat ini (periksa Sheets bila perlu koreksi manual)."
+        : "Memperbarui entri yang masih menunggu sinkron.";
+      $("editBanner").classList.remove("hidden");
+    }else{
+      resetCommodityFields();
+      $("asal").value = e.asal || "";
+      scheduleDraftSave();
+      showToast("Data kunjungan disalin — silakan pilih komoditas berikutnya.", {ms:3000});
+    }
+    updateConditionalFields();
+    window.scrollTo({top:0, behavior:"smooth"});
+    setTimeout(function(){ if(!isEdit) $("komoditas").focus(); }, 250);
+  }
+
+  $("btnCancelEdit").addEventListener("click", function(){
+    var saved = preEditDraft;
+    if(draftTimer){ clearTimeout(draftTimer); draftTimer = null; }
+    exitEditMode();
+    if(saved){
+      storageSet(STORE_DRAFT, saved);
+      restoreDraft();
+    }else{
+      resetAllForm();
+    }
+    updateConditionalFields();
+    showToast("Edit dibatalkan.");
+  });
+  $("btnResetForm").addEventListener("click", function(){
+    if(draftTimer){ clearTimeout(draftTimer); draftTimer = null; }
+    resetAllForm();
+    showToast("Formulir dikosongkan.");
+  });
+
+  // Listen to form changes for conditional UX & draft persistence
+  $("form").addEventListener("input", function(){ updateConditionalFields(); scheduleDraftSave(); });
+  $("form").addEventListener("change", function(){ updateConditionalFields(); scheduleDraftSave(); });
+  $("keepLocation").addEventListener("change", function(){
+    prefs.keepLocation = $("keepLocation").checked;
+    storageSet(STORE_PREFS, prefs);
+  });
+
+  function readAndValidateEntry(){
+    var petugas = resolvePetugas();
+    var kab = $("kab").value;
+    var jenisLokasi = resolveJenisLokasi();
+    var lokasi = $("lokasi").value.trim();
+    var komoditas = resolveKomoditas();
+    var sampel = $("sampel").value;
+    var uji = sampel === "Ya" ? $("uji").value : "—";
+    var hasil = $("hasil").value;
+    var tanggal = $("tanggal").value;
+
+    var checks = [
+      {ok:!!tanggal, el:"tanggal", msg:"Tanggal kunjungan wajib diisi."},
+      {ok:!!petugas, el:"petugas", msg:"Pilih nama petugas terlebih dahulu."},
+      {ok:!!kab, el:"kab", msg:"Pilih Kabupaten/Kota."},
+      {ok:!!jenisLokasi, el:"jenisLokasi", msg:"Pilih jenis lokasi."},
+      {ok:!!lokasi, el:"lokasi", msg:"Nama lokasi / usaha wajib diisi."},
+      {ok:!!komoditas, el:"komoditas", msg:"Pilih komoditas PSAT."},
+      {ok:sampel !== "Ya" || (uji && uji !== "—"), el:"uji", msg:"Pilih parameter uji karena sampel diambil."},
+      {ok:!!hasil, el:"hasil", msg:"Pilih hasil penilaian."}
+    ];
+    for(var i = 0; i < checks.length; i++){
+      if(!checks[i].ok){
+        var target = $(checks[i].el);
+        if(target){ target.focus(); target.scrollIntoView({behavior:"smooth", block:"center"}); }
+        showToast(checks[i].msg, {tone:"warn"});
+        return null;
+      }
+    }
+    return {
+      tanggal:tanggal, jenis:jenisVal, petugas:petugas, kab:kab,
+      jenisLokasi:jenisLokasi, lokasi:lokasi, alamat:$("alamat").value.trim(),
+      komoditas:komoditas, asal:$("asal").value.trim(),
+      volume:$("volume").value.trim(), harga:$("harga").value.trim(),
+      kondisi:$("kondisi").value, label:$("label").value,
+      izin:$("izin").value, noIzin:$("noIzin").value.trim(),
+      sampel:sampel, uji:uji, hasil:hasil,
+      temuan:$("temuan").value.trim(), tindak:$("tindak").value.trim()
+    };
+  }
+
+  function handleSave(shouldSync){
+    var data = readAndValidateEntry();
+    if(!data) return;
+
+    if(editingId){
+      var idx = entries.findIndex(function(x){ return x.id === editingId; });
+      if(idx !== -1){
+        var prev = entries[idx];
+        var updated = Object.assign({}, prev, data);
+        if(prev.syncStatus === "synced"){
+          updated.editedAfterSync = true;
+        }
+        entries[idx] = updated;
+        saveEntries();
+        exitEditMode();
+        if(prefs.keepLocation) resetCommodityFields(); else resetAllForm();
+        updateConditionalFields();
+        storageSet(STORE_DRAFT, getFormRawState());
+        render();
+        if(prev.syncStatus === "synced"){
+          showToast("Perubahan disimpan lokal — gunakan Kirim Ulang jika perlu kirim baris baru.", {tone:"ok", ms:4400});
+        }else if(shouldSync){
+          syncEntry(updated);
+        }else{
+          showToast("Perubahan disimpan di perangkat.", {tone:"ok"});
+        }
+      }
+      return;
+    }
+
+    var entry = Object.assign({id:genId(), syncStatus:"pending", createdAt:new Date().toISOString()}, data);
+    entries.unshift(entry);
+    saveEntries();
+
+    if(prefs.keepLocation){
+      resetCommodityFields();
+    }else{
+      resetAllForm();
+    }
+    updateConditionalFields();
+    storageSet(STORE_DRAFT, getFormRawState());
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+
+    if(shouldSync){
+      if(isOnline()){
+        showToast("⏳ Tersimpan lokal — menyinkronkan ke Sheets…", {ms:2600});
+      }
+      syncEntry(entry);
+    }else{
+      showToast("Disimpan lokal (Menunggu sinkron) — kirim kapan saja dari Data & Rekap.", {tone:"ok", ms:3800});
+    }
+  }
+
+  $("form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    handleSave(true);
+  });
+  $("btnSaveLocalOnly").addEventListener("click", function(){
+    handleSave(false);
+  });
+
+  // === FILTERING & RENDERING ===
+  function filtered(){
+    var q = $("q").value.trim().toLowerCase();
+    var fj = $("fJenis").value;
+    var fh = $("fHasil").value;
+    var fk = $("fKab").value;
+    var fs = $("fSync").value;
+    var ft = $("fTanggal").value;
+    return entries.filter(function(e){
+      if(fj && e.jenis !== fj) return false;
+      if(fh && e.hasil !== fh) return false;
+      if(fk && e.kab !== fk) return false;
+      if(ft && e.tanggal !== ft) return false;
+      if(fs === "synced" && e.syncStatus !== "synced") return false;
+      if(fs === "pending" && e.syncStatus === "synced") return false;
+      if(q){
+        var hay = [e.lokasi, e.alamat, e.komoditas, e.asal, e.petugas, e.kab, e.jenisLokasi, e.izin, e.noIzin, e.temuan, e.tindak].join(" ").toLowerCase();
+        if(hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function hasActiveFilter(){
+    return !!($("q").value.trim() || $("fJenis").value || $("fHasil").value || $("fKab").value || $("fSync").value || $("fTanggal").value);
+  }
+  function clearFilters(){
+    $("q").value = ""; $("fJenis").value = ""; $("fHasil").value = "";
+    $("fKab").value = ""; $("fSync").value = ""; $("fTanggal").value = "";
+    renderData();
+  }
+  $("btnClearFilter").addEventListener("click", clearFilters);
+
+  function countBy(key){
+    var m = {};
+    entries.forEach(function(e){
+      var v = e[key] || "—";
+      m[v] = (m[v] || 0) + 1;
+    });
+    return Object.entries(m).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 6);
+  }
+  function renderBars(id, arr, filterKey){
+    var el = $(id);
+    if(!arr.length){ el.innerHTML = '<p class="sub">Belum ada data.</p>'; return; }
+    var max = arr[0][1];
+    el.innerHTML = arr.map(function(p){
+      return '<button type="button" class="bar-row" data-filter-key="' + esc(filterKey) + '" data-filter-val="' + esc(p[0]) + '" title="Filter: ' + esc(p[0]) + '">'
+        + '<span class="bar-row-label">' + esc(p[0]) + '</span>'
+        + '<span class="bar"><i style="width:' + Math.max(6, Math.round(p[1] / max * 100)) + '%"></i></span>'
+        + '<b>' + p[1] + '</b></button>';
+    }).join("");
+  }
+  function renderHasilStack(){
+    var wrap = $("chartHasilWrap");
+    if(!entries.length){ wrap.innerHTML = '<p class="sub">Belum ada data untuk diringkas.</p>'; return; }
+    var defs = [
+      {label:"Memenuhi Syarat", color:"#16a34a"},
+      {label:"Memenuhi Syarat Bersyarat", color:"#2563eb"},
+      {label:"Perlu Tindak Lanjut", color:"#d97706"},
+      {label:"Tidak Memenuhi Syarat", color:"#dc2626"}
+    ];
+    var total = entries.length;
+    var bar = defs.map(function(d){
+      var n = entries.filter(function(e){ return e.hasil === d.label; }).length;
+      return n ? '<span style="width:' + (n / total * 100).toFixed(1) + '%;background:' + d.color + '" title="' + esc(d.label) + ': ' + n + '"></span>' : "";
+    }).join("");
+    var legend = defs.map(function(d){
+      var n = entries.filter(function(e){ return e.hasil === d.label; }).length;
+      return '<span class="legend-item"><span class="legend-dot" style="background:' + d.color + '"></span>' + esc(d.label.replace("Memenuhi Syarat Bersyarat", "Bersyarat").replace("Tidak Memenuhi Syarat", "Tidak Memenuhi")) + ' <strong class="tnum">' + n + '</strong></span>';
+    }).join("");
+    wrap.innerHTML = '<div class="stack-bar" role="img" aria-label="Proporsi hasil penilaian">' + bar + '</div><div class="legend">' + legend + '</div>';
+  }
+
+  function itemHtml(e){
+    var safeId = esc(e.id);
+    return '<article class="item">'
+      + '<div class="item-top">'
+        + '<div><h4>' + esc(e.komoditas) + ' — ' + esc(e.lokasi) + '</h4>'
+        + '<div class="meta">' + esc(e.tanggal) + ' • ' + esc(e.kab) + ' • ' + esc(e.jenis) + ' • Petugas: ' + esc(e.petugas) + '</div></div>'
+        + badge(e.hasil)
+      + '</div>'
+      + '<div class="sync-meta">' + syncBadge(e) + (e.asal ? '<span class="meta">Asal: ' + esc(e.asal) + '</span>' : '') + '</div>'
+      + '<div class="kv">'
+        + '<div><small>Jenis Lokasi</small><strong>' + esc(e.jenisLokasi) + '</strong></div>'
+        + '<div><small>Harga / Stok</small><strong class="tnum">' + fmtRp(e.harga) + ' • ' + fmtVol(e.volume) + '</strong></div>'
+        + '<div><small>Izin</small><strong>' + esc(e.izin) + (e.noIzin ? ' • ' + esc(e.noIzin) : '') + '</strong></div>'
+        + '<div><small>Sampel Lab</small><strong>' + (e.sampel === "Ya" ? ('Ya — ' + esc(e.uji)) : 'Tidak') + '</strong></div>'
+      + '</div>'
+      + (e.temuan ? '<p class="item-note"><strong>Temuan:</strong> ' + esc(e.temuan) + '</p>' : '')
+      + (e.tindak ? '<p class="item-note"><strong>Tindak lanjut:</strong> ' + esc(e.tindak) + '</p>' : '')
+      + '<div class="item-actions no-print">'
+        + (e.syncStatus !== "synced" ? '<button type="button" class="btn btn-ghost btn-sm" data-act="retry" data-id="' + safeId + '">↻ Kirim Ulang</button>' : (e.editedAfterSync ? '<button type="button" class="btn btn-ghost btn-sm" data-act="force-sync" data-id="' + safeId + '">↻ Kirim Revisi</button>' : ''))
+        + '<button type="button" class="btn btn-ghost btn-sm" data-act="edit" data-id="' + safeId + '">Edit</button>'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-id="' + safeId + '">Lokasi Sama</button>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-act="del" data-id="' + safeId + '">Hapus</button>'
+      + '</div></article>';
+  }
+
+  function renderData(){
+    var rows = filtered();
+    var view = getEffectiveDataView();
+    $("vBtnTable").classList.toggle("on", view === "table");
+    $("vBtnCards").classList.toggle("on", view === "cards");
+
+    var active = hasActiveFilter();
+    $("btnClearFilter").classList.toggle("hidden", !active);
+    $("filterSummary").textContent = "Menampilkan " + rows.length + " dari " + entries.length + " entri";
+    $("btnCsvText").textContent = active && rows.length ? ("Unduh CSV (" + rows.length + ")") : "Unduh CSV";
+    $("printMeta").textContent = "Dicetak: " + new Date().toLocaleString("id-ID", {dateStyle:"long", timeStyle:"short"}) + " • Menampilkan " + rows.length + " entri" + (active ? " (terfilter)" : "");
+
+    // KPIs for displayed rows
+    var totalVol = rows.reduce(function(acc, e){ var n = parseFloat(e.volume); return acc + (isNaN(n) ? 0 : n); }, 0);
+    $("dCount").textContent = rows.length;
+    $("dVolume").textContent = totalVol ? (totalVol.toLocaleString("id-ID", {maximumFractionDigits:1}) + " kg") : "0 kg";
+    $("dSampel").textContent = rows.filter(function(e){ return e.sampel === "Ya"; }).length;
+    $("dTl").textContent = rows.filter(function(e){ return e.hasil === "Perlu Tindak Lanjut" || e.hasil === "Tidak Memenuhi Syarat"; }).length;
+
+    var emptyEl = $("emptyData"), tw = $("tableWrap"), lw = $("listWrap");
+    if(!entries.length){
+      tw.innerHTML = ""; lw.innerHTML = "";
+      emptyEl.innerHTML = '<div class="empty"><strong>Belum ada data pendataan</strong>Tambahkan kunjungan pertama lewat tab Input Data.</div>';
+      return;
+    }
+    if(!rows.length){
+      tw.innerHTML = ""; lw.innerHTML = "";
+      emptyEl.innerHTML = '<div class="empty"><strong>Tidak ada data yang cocok</strong>Ubah kata kunci atau tekan Reset Filter.</div>';
+      return;
+    }
+    emptyEl.innerHTML = "";
+
+    // Always render table for printing; toggle screen visibility cleanly
+    tw.innerHTML = '<div class="table-scroll"><table><thead><tr>'
+      + '<th>Tanggal</th><th>Lokasi</th><th>Komoditas</th><th>Harga / Stok</th><th>Izin</th><th>Sampel</th><th>Hasil</th><th>Sinkron</th><th class="col-actions no-print">Aksi</th>'
+      + '</tr></thead><tbody>'
+      + rows.map(function(e){
+          var safeId = esc(e.id);
+          return '<tr>'
+            + '<td style="white-space:nowrap">' + esc(e.tanggal) + '<br><span class="muted" style="font-size:11.5px">' + esc(e.jenis) + '</span></td>'
+            + '<td><strong>' + esc(e.lokasi) + '</strong><br><span class="muted" style="font-size:12px">' + esc(e.kab) + ' • ' + esc(e.petugas) + '</span></td>'
+            + '<td><strong>' + esc(e.komoditas) + '</strong>' + (e.asal ? '<br><span class="muted" style="font-size:11.5px">Asal: ' + esc(e.asal) + '</span>' : '') + '</td>'
+            + '<td class="tnum" style="white-space:nowrap">' + fmtRp(e.harga) + '<br><span class="muted" style="font-size:11.5px">' + fmtVol(e.volume) + '</span></td>'
+            + '<td>' + esc(e.izin) + (e.noIzin ? '<br><span class="muted" style="font-size:11.5px">' + esc(e.noIzin) + '</span>' : '') + '</td>'
+            + '<td>' + (e.sampel === "Ya" ? ('<strong>Ya</strong><br><span class="muted" style="font-size:11.5px">' + esc(e.uji) + '</span>') : 'Tidak') + '</td>'
+            + '<td>' + badge(e.hasil) + '</td>'
+            + '<td>' + syncBadge(e) + '</td>'
+            + '<td class="td-actions no-print">'
+              + (e.syncStatus !== "synced" ? '<button type="button" class="btn btn-ghost btn-sm" data-act="retry" data-id="' + safeId + '" title="Kirim ulang sinkron">↻</button>' : '')
+              + '<button type="button" class="btn btn-ghost btn-sm" data-act="edit" data-id="' + safeId + '" title="Edit">Edit</button>'
+              + '<button type="button" class="btn btn-ghost btn-sm" data-act="del" data-id="' + safeId + '" title="Hapus">×</button>'
+            + '</td></tr>';
+        }).join("")
+      + '</tbody></table></div>';
+
+    lw.innerHTML = rows.map(itemHtml).join("");
+    tw.classList.toggle("hidden", view !== "table");
+    lw.classList.toggle("hidden", view !== "cards");
+  }
+
+  function render(){
+    updateNetworkUI();
+    $("sTotal").textContent = entries.length;
+    var ok = entries.filter(function(e){ return e.hasil === "Memenuhi Syarat"; }).length;
+    $("sOk").textContent = ok;
+    $("sOkPct").textContent = entries.length ? (Math.round(ok / entries.length * 100) + "% dari total dinilai") : "— dari total dinilai";
+    $("sSampel").textContent = entries.filter(function(e){ return e.sampel === "Ya"; }).length;
+    var tl = entries.filter(function(e){ return e.hasil === "Perlu Tindak Lanjut" || e.hasil === "Tidak Memenuhi Syarat"; }).length;
+    $("sTl").textContent = tl;
+    $("statTlCard").classList.toggle("is-alert", tl > 0);
+    var pCount = countSync().pending;
+    $("sPendingHint").textContent = pCount > 0 ? (pCount + " menunggu sinkron") : (entries.length ? "semua tersinkron ✓" : "tersimpan di perangkat ini");
+
+    var rec = $("recent");
+    if(!entries.length){
+      rec.innerHTML = '<div class="empty"><strong>Belum ada data</strong>Mulai isi formulir di samping — setiap simpan otomatis dicadangkan di HP/browser ini.</div>';
+    }else{
+      rec.innerHTML = entries.slice(0, 3).map(itemHtml).join("");
+    }
+    renderHasilStack();
+    renderBars("chartKab", countBy("kab"), "kab");
+    renderBars("chartKom", countBy("komoditas"), "q");
+    renderData();
+  }
+
+  // Event delegation for entry actions (recent, cards, table) & chart clicks
+  document.addEventListener("click", function(ev){
+    var chartBtn = ev.target.closest("[data-filter-key]");
+    if(chartBtn){
+      var fk = chartBtn.dataset.filterKey;
+      var fv = chartBtn.dataset.filterVal;
+      clearFilters();
+      if(fk === "kab") $("fKab").value = fv;
+      else $("q").value = fv;
+      renderData();
+      switchTab("data");
+      return;
+    }
+    var btn = ev.target.closest("[data-act]");
+    if(!btn) return;
+    var act = btn.dataset.act;
+    var id = btn.dataset.id;
+    var e = entries.find(function(x){ return x.id === id; });
+    if(!e) return;
+
+    if(act === "retry"){
+      syncEntry(e);
+    }else if(act === "force-sync"){
+      openConfirm(
+        "Kirim revisi ke Google Sheets?",
+        "Google Sheets menerima entri sebagai baris baru. Lanjutkan hanya bila Anda memang ingin menambahkan baris revisi untuk “" + e.komoditas + " — " + e.lokasi + "”.",
+        "Kirim Revisi", false,
+        function(){ syncEntry(e, {force:true}); }
+      );
+    }else if(act === "edit"){
+      loadEntryIntoForm(e, true);
+    }else if(act === "copy"){
+      loadEntryIntoForm(e, false);
+    }else if(act === "del"){
+      var note = e.syncStatus !== "synced"
+        ? " Entri ini BELUM tersinkron ke Sheets dan akan hilang bila dihapus."
+        : " Catatan: menghapus di perangkat tidak menghapus baris yang sudah masuk di Google Sheets.";
+      openConfirm(
+        "Hapus entri ini?",
+        "“" + e.komoditas + " — " + e.lokasi + "” (" + e.tanggal + ")." + note,
+        "Hapus", true,
+        function(){
+          entries = entries.filter(function(x){ return x.id !== id; });
+          if(editingId === id) exitEditMode();
+          saveEntries(); render();
+          showToast("Entri dihapus dari perangkat ini.");
+        }
+      );
+    }
+  });
+
+  // View Switcher
+  ["vBtnTable","vBtnCards"].forEach(function(id){
+    $(id).addEventListener("click", function(){
+      prefs.dataView = $(id).dataset.view;
+      storageSet(STORE_PREFS, prefs);
+      renderData();
+    });
+  });
+
+  // Filters
+  ["q","fJenis","fHasil","fKab","fSync","fTanggal"].forEach(function(id){
+    $(id).addEventListener("input", renderData);
+    $(id).addEventListener("change", renderData);
+  });
+
+  // Export & Share
+  $("btnSyncRetry").addEventListener("click", function(){ retryPending(); });
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+
+  $("btnCsv").addEventListener("click", function(){
+    var rows = filtered();
+    if(!rows.length){ showToast("Tidak ada data untuk diunduh."); return; }
+    var head = ["Tanggal","Jenis Pengawasan","Petugas","Kabupaten/Kota","Jenis Lokasi","Nama Lokasi","Alamat","Komoditas","Asal","Volume (kg)","Harga (Rp/kg)","Kondisi","Kemasan/Label","Izin/Sertifikat","No Izin","Ambil Sampel","Parameter Uji","Hasil","Temuan","Tindak Lanjut","Status Sinkron"];
+    var lines = [head.map(csvSafe).join(",")].concat(rows.map(function(e){
+      var st = e.syncStatus === "synced" ? (e.editedAfterSync ? "Tersinkron (diubah lokal)" : "Tersinkron") : "Menunggu sinkron";
+      return [e.tanggal,e.jenis,e.petugas,e.kab,e.jenisLokasi,e.lokasi,e.alamat,e.komoditas,e.asal,e.volume,e.harga,e.kondisi,e.label,e.izin,e.noIzin,e.sampel,e.uji,e.hasil,e.temuan,e.tindak,st].map(csvSafe).join(",");
+    }));
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "pendataan-psat-" + ($("fTanggal").value || getLocalToday()) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("CSV diunduh (" + rows.length + " entri).", {tone:"ok"});
+  });
+
+  function buildWaRecap(){
+    var rows = filtered();
+    var ok = rows.filter(function(e){ return e.hasil === "Memenuhi Syarat"; }).length;
+    var bersyarat = rows.filter(function(e){ return e.hasil === "Memenuhi Syarat Bersyarat"; }).length;
+    var tms = rows.filter(function(e){ return e.hasil === "Tidak Memenuhi Syarat"; }).length;
+    var ptl = rows.filter(function(e){ return e.hasil === "Perlu Tindak Lanjut"; }).length;
+    var sampel = rows.filter(function(e){ return e.sampel === "Ya"; }).length;
+    var pending = rows.filter(function(e){ return e.syncStatus !== "synced"; }).length;
+
+    var head = [
+      "*REKAP PENGAWASAN PSAT — Maluku Utara*",
+      "Tanggal rekap: " + getLocalToday(),
+      "Total pendataan: " + rows.length,
+      "• Memenuhi syarat: " + ok,
+      "• Bersyarat: " + bersyarat,
+      "• Perlu tindak lanjut: " + ptl,
+      "• Tidak memenuhi syarat: " + tms,
+      "• Sampel lab diambil: " + sampel
+    ];
+    if(pending > 0) head.push("• Menunggu sinkron: " + pending);
+    var body = rows.slice(0, 15).map(function(e, i){
+      return (i + 1) + ". " + e.komoditas + " — " + e.lokasi + " (" + e.kab + ") • " + e.hasil;
+    });
+    if(rows.length > 15) body.push("…dan " + (rows.length - 15) + " entri lainnya (lihat file CSV/Sheets).");
+    return head.join("\n") + "\n\n" + body.join("\n");
+  }
+
+  function copyTextFallback(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }catch(_){
+      ta.remove();
+      return false;
+    }
+  }
+
+  $("btnWa").addEventListener("click", function(){
+    if(!filtered().length){ showToast("Belum ada data untuk direkap."); return; }
+    var txt = buildWaRecap();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt)
+        .then(function(){ showToast("Rekap disalin — tempel ke WhatsApp / laporan.", {tone:"ok"}); })
+        .catch(function(){
+          if(copyTextFallback(txt)) showToast("Rekap disalin — tempel ke WhatsApp / laporan.", {tone:"ok"});
+          else showToast("Clipboard tidak tersedia di browser ini.", {tone:"warn"});
+        });
+    }else if(copyTextFallback(txt)){
+      showToast("Rekap disalin — tempel ke WhatsApp / laporan.", {tone:"ok"});
+    }else{
+      showToast("Clipboard tidak tersedia di browser ini.", {tone:"warn"});
+    }
+  });
+
+  if(navigator.share){
+    $("btnShare").classList.remove("hidden");
+    $("btnShare").addEventListener("click", function(){
+      if(!filtered().length){ showToast("Belum ada data untuk dibagikan."); return; }
+      navigator.share({title:"Rekap Pendataan PSAT — Maluku Utara", text:buildWaRecap()}).catch(function(){});
+    });
+  }
+
+  // Manage local JSON backup / restore / cleanup
+  $("btnExportJson").addEventListener("click", function(){
+    if(!entries.length){ showToast("Belum ada data untuk dicadangkan."); return; }
+    var blob = new Blob([JSON.stringify({app:"psat-malut", version:1, exportedAt:new Date().toISOString(), entries:entries}, null, 2)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "cadangan-psat-" + getLocalToday() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("Cadangan JSON diunduh (" + entries.length + " entri).", {tone:"ok"});
+  });
+  $("btnImportJson").addEventListener("click", function(){ $("importFile").click(); });
+  $("importFile").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(String(reader.result || ""));
+        var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+        if(!arr) throw new Error("format");
+        var existing = {};
+        entries.forEach(function(e){ existing[e.id] = true; });
+        var added = 0;
+        arr.forEach(function(item){
+          if(!item || typeof item !== "object" || !item.lokasi || !item.komoditas) return;
+          var id = String(item.id || genId());
+          if(existing[id]) return;
+          existing[id] = true;
+          entries.push(Object.assign({}, item, {
+            id:id,
+            syncStatus:item.syncStatus === "synced" ? "synced" : "pending"
+          }));
+          added++;
+        });
+        entries.sort(function(a, b){ return String(b.tanggal || "").localeCompare(String(a.tanggal || "")) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+        saveEntries(); render();
+        showToast("Berhasil memulihkan " + added + " entri baru dari cadangan JSON.", {tone:"ok"});
+      }catch(_){
+        showToast("File JSON tidak valid atau format tidak dikenali.", {tone:"err"});
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  $("btnClearSynced").addEventListener("click", function(){
+    var syncedCount = countSync().synced;
+    if(!syncedCount){ showToast("Tidak ada entri tersinkron untuk dibersihkan."); return; }
+    openConfirm(
+      "Bersihkan " + syncedCount + " entri tersinkron?",
+      "Hanya entri yang sudah berstatus Tersinkron yang akan dihapus dari perangkat ini. Entri yang menunggu sinkron tetap aman.",
+      "Bersihkan", false,
+      function(){
+        entries = entries.filter(function(e){ return e.syncStatus !== "synced"; });
+        saveEntries(); render();
+        showToast(syncedCount + " entri tersinkron dibersihkan dari perangkat.", {tone:"ok"});
+      }
+    );
+  });
+  $("btnClearAll").addEventListener("click", function(){
+    if(!entries.length){ showToast("Tidak ada data lokal."); return; }
+    var p = countSync().pending;
+    var warn = p > 0 ? (" PERINGATAN: " + p + " entri BELUM tersinkron ke Sheets dan akan hilang permanen!") : "";
+    openConfirm(
+      "Hapus semua data lokal?",
+      "Seluruh " + entries.length + " entri di perangkat ini akan dihapus." + warn,
+      "Hapus Semua", true,
+      function(){
+        entries = [];
+        exitEditMode();
+        saveEntries(); render();
+        showToast("Semua data lokal telah dihapus.");
+      }
+    );
+  });
+
+  // === INTERACTIVE CHECKLIST ===
+  function renderChecklist(){
+    var ul = $("checklist");
+    var done = 0;
+    ul.innerHTML = CHECKLIST_ITEMS.map(function(item){
+      var checked = !!checkState[item.id];
+      if(checked) done++;
+      return '<li><label class="check-item' + (checked ? ' is-done' : '') + '">'
+        + '<input type="checkbox" data-check-id="' + esc(item.id) + '"' + (checked ? ' checked' : '') + '>'
+        + '<div><strong>' + esc(item.title) + '</strong><br><span class="muted" style="font-size:13px">' + esc(item.desc) + '</span></div>'
+        + '</label></li>';
+    }).join("");
+    var pct = Math.round(done / CHECKLIST_ITEMS.length * 100);
+    $("checkProgressText").textContent = done + " dari " + CHECKLIST_ITEMS.length + " poin selesai";
+    $("checkProgressPct").textContent = pct + "%";
+    $("checkProgressBar").style.width = pct + "%";
+  }
+  $("checklist").addEventListener("change", function(ev){
+    var cb = ev.target;
+    if(!cb || !cb.dataset.checkId) return;
+    checkState[cb.dataset.checkId] = cb.checked;
+    storageSet(STORE_CHECK, checkState);
+    renderChecklist();
+  });
+  $("btnResetCheck").addEventListener("click", function(){
+    checkState = {};
+    storageSet(STORE_CHECK, checkState);
+    renderChecklist();
+    showToast("Checklist direset.");
+  });
+
+  // === INIT ===
+  function init(){
+    populateSelect("petugas", PETUGAS_LIST, "— Pilih petugas —");
+    populateSelect("kab", KAB_LIST, "— Pilih —");
+    populateSelect("jenisLokasi", JENIS_LOKASI_LIST, "— Pilih —");
+    populateSelect("komoditas", KOMODITAS_LIST, "— Pilih komoditas —");
+    populateSelect("kondisi", KONDISI_LIST);
+    populateSelect("label", LABEL_LIST);
+    populateSelect("izin", IZIN_LIST);
+    populateSelect("uji", UJI_LIST);
+    populateSelect("hasil", HASIL_LIST, "— Pilih hasil —");
+    populateSelect("fHasil", HASIL_LIST, "Semua hasil");
+    populateSelect("fKab", KAB_LIST, "Semua kab/kota");
+
+    prefs = Object.assign({theme:"auto", keepLocation:true, dataView:"auto", lastSyncAt:null}, storageGet(STORE_PREFS, {}));
+    checkState = storageGet(STORE_CHECK, {}) || {};
+    var loaded = storageGet(STORE_ENTRIES, []);
+    if(Array.isArray(loaded)){
+      entries = loaded.map(function(e){
+        if(!e || typeof e !== "object") return null;
+        return Object.assign({}, e, {
+          id:String(e.id || genId()),
+          syncStatus:e.syncStatus === "synced" ? "synced" : "pending"
+        });
+      }).filter(Boolean);
+    }
+
+    $("keepLocation").checked = prefs.keepLocation !== false;
+    applyTheme();
+    restoreDraft();
+    updateConditionalFields();
+    renderChecklist();
+    render();
+  }
+
+  window.addEventListener("resize", function(){
+    if(prefs.dataView === "auto") renderData();
+  });
+
+  init();
+})();
 </script>
 </body>
 </html>
